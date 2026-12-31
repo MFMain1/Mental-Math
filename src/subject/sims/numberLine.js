@@ -1,6 +1,6 @@
 /**
  * number-line: numbers are places on a line, sums are hops and differences are distances.
- * Ones hop in mint, tens in coral and hundreds in violet, as in every picture of this app.
+ * Ones hop in teal, tens in purple and hundreds in yellow, as in every picture of this app.
  *
  * mode 'hop'    start + a walk: its tens, then its ones (or ones first with onesFirst);
  *               swap: true sets off from start2 instead, toward the same end

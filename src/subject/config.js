@@ -30,37 +30,37 @@ export default {
 
   theme: {
     // Status bar, splash screen and the install background. Matches ink-900 in src/subject/theme.css.
-    background: '#15181d',
-    // One color per phase on the Path and Progress tabs: coral, mint, violet, sand, sky.
-    phaseColors: ['#fa7470', '#7de3c6', '#9088f7', '#e3c08f', '#8fb8f0'],
+    background: '#1c1230',
+    // One color per phase on the Path and Progress tabs: purple, teal, yellow, rose, sky.
+    phaseColors: ['#c084fc', '#5fd3c4', '#f5d76e', '#f0a6ca', '#8fb8f0'],
     // The accent color for buttons, progress bars and the active tab is set in
     // src/subject/theme.css, where Tailwind can see it.
     // Simulation canvas colors (src/utils/draw.js COLORS). Place value keeps one color in every
-    // picture: ones are mint (lime), tens are coral (pink), hundreds are violet.
+    // picture: ones are teal (lime), tens are purple (pink), hundreds are yellow (violet).
     simColors: {
-      panel: 'rgba(34, 39, 47, 0.94)',
-      grid: 'rgba(170, 180, 195, 0.09)',
-      gridMajor: 'rgba(170, 180, 195, 0.20)',
-      axis: 'rgba(214, 220, 229, 0.55)',
-      text: '#eceff3',
-      muted: '#a3acb9',
-      faint: '#6f7987',
+      panel: 'rgba(43, 29, 69, 0.94)',
+      grid: 'rgba(200, 180, 235, 0.09)',
+      gridMajor: 'rgba(200, 180, 235, 0.20)',
+      axis: 'rgba(226, 214, 245, 0.55)',
+      text: '#f1ecf9',
+      muted: '#b3a6c9',
+      faint: '#8374a0',
       cyan: '#8fb8f0',
       amber: '#e3c08f',
-      pink: '#fa7470',
-      lime: '#7de3c6',
-      violet: '#9088f7',
-      green: '#7de3c6',
+      pink: '#c084fc',
+      lime: '#5fd3c4',
+      violet: '#f5d76e',
+      green: '#5fd3c4',
     },
     // Reference sheet diagram colors (src/components/diagrams/primitives.jsx C), same meaning.
     diagramColors: {
-      axis: '#6f7987',
-      text: '#a3acb9',
+      axis: '#8374a0',
+      text: '#b3a6c9',
       cyan: '#8fb8f0',
       amber: '#e3c08f',
-      pink: '#fa7470',
-      violet: '#9088f7',
-      lime: '#7de3c6',
+      pink: '#c084fc',
+      violet: '#f5d76e',
+      lime: '#5fd3c4',
     },
   },
 

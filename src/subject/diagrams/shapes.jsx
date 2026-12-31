@@ -1,7 +1,7 @@
 /**
  * Small diagrams for the method sheet. Each one is a 120 x 72 SVG that shows what its entry says
- * as a picture: hops on a number line, a distance, a digit and its partner. Ones are mint, tens
- * coral and hundreds violet. Built from the engine's primitives and registered in ./index.js.
+ * as a picture: hops on a number line, a distance, a digit and its partner. Ones are teal, tens
+ * purple and hundreds yellow. Built from the engine's primitives and registered in ./index.js.
  */
 import { C, Frame, Label } from '../../components/diagrams/primitives.jsx'
 
