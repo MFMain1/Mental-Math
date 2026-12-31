@@ -1,0 +1,235 @@
+{
+ "id": "mm-phase1-exam",
+ "phase": "phase1",
+ "passMark": 0.8,
+ "minutes": 15,
+ "questions": [
+  {
+   "id": "mm-p1-x1",
+   "type": "drill",
+   "module": "mm01",
+   "fresh": {
+    "numbers": {
+     "a": [
+      24,
+      48
+     ],
+     "b": [
+      13,
+      39
+     ]
+    },
+    "let": {
+     "sum": "a + b",
+     "ans": "100 - sum"
+    },
+    "where": [
+     "sum % 10 > 0",
+     "a % 10 > 0",
+     "b % 10 > 0",
+     "b % 10 < 8",
+     "sum < 90"
+    ]
+   },
+   "prompt": "Lunch is {{a}} dollars, the taxi is {{b}} dollars and you have 100 dollars. How much is left after both?",
+   "answer": "{{ans}}",
+   "unit": "dollars",
+   "shortcut": "Spent: {{sum}}. From 100 that leaves {{ans}}.",
+   "plan": {
+    "find": "What is left of the 100 dollars.",
+    "known": [
+     "Lunch: {{a}} dollars",
+     "Taxi: {{b}} dollars",
+     "You start with 100 dollars"
+    ],
+    "pick": [
+     {
+      "eq": "mm-left",
+      "use": true,
+      "why": "Add the two prices, tens first."
+     },
+     {
+      "eq": "mm-nines",
+      "use": true,
+      "why": "Then take the total from 100, digit by digit."
+     },
+     {
+      "eq": "mm-size",
+      "use": false,
+      "why": "It gives a window for what you spent. You want the exact amount left."
+     }
+    ],
+    "strategy": [
+     "Add what you spent.",
+     "Take it from 100."
+    ]
+   }
+  },
+  {
+   "id": "mm-p1-x2",
+   "type": "drill",
+   "module": "mm01",
+   "fresh": {
+    "numbers": {
+     "m": [
+      32,
+      57
+     ],
+     "n": [
+      11,
+      38
+     ]
+    },
+    "let": {
+     "ans": "60 - m + n"
+    },
+    "where": [
+     "m % 10 > 0",
+     "n % 10 > 0"
+    ]
+   },
+   "prompt": "A meeting starts at 1:{{m}} and ends at 2:{{n}}. How many minutes is that?",
+   "answer": "{{ans}}",
+   "unit": "minutes",
+   "shortcut": "{{60 - m}} minutes to 2:00, then {{n}}: {{ans}}.",
+   "plan": {
+    "find": "The length of the meeting, in minutes.",
+    "known": [
+     "Starts at 1:{{m}}",
+     "Ends at 2:{{n}}"
+    ],
+    "pick": [
+     {
+      "eq": "mm-gap",
+      "use": true,
+      "why": "The hour is the round number in between."
+     },
+     {
+      "eq": "mm-take-left",
+      "use": false,
+      "why": "Clock digits turn over at 60."
+     },
+     {
+      "eq": "mm-nines",
+      "use": false,
+      "why": "That works from 100 or 1,000, and an hour has 60 minutes."
+     }
+    ],
+    "strategy": [
+     "Count the minutes to 2:00.",
+     "Add the minutes after it."
+    ]
+   }
+  },
+  {
+   "id": "mm-p1-x3",
+   "type": "drill",
+   "module": "mm01",
+   "fresh": {
+    "numbers": {
+     "p": [
+      123,
+      888
+     ]
+    },
+    "let": {
+     "ans": "1000 - p"
+    },
+    "where": [
+     "p % 10 > 0",
+     "p % 100 > 10"
+    ]
+   },
+   "prompt": "A team has 1,000 hours for a project and has used {{p}}. How many hours are left?",
+   "answer": "{{ans}}",
+   "unit": "hours",
+   "shortcut": "From 9, from 9, from 10: {{ans}}.",
+   "plan": {
+    "find": "The hours that are left.",
+    "known": [
+     "1,000 hours in all",
+     "{{p}} hours used"
+    ],
+    "pick": [
+     {
+      "eq": "mm-nines",
+      "use": true,
+      "why": "One small step per digit, with nothing to borrow."
+     },
+     {
+      "eq": "mm-take-left",
+      "use": false,
+      "why": "You would borrow across two zeros."
+     },
+     {
+      "eq": "mm-round-up",
+      "use": false,
+      "why": "That one is for sums."
+     }
+    ],
+    "strategy": [
+     "First two digits from 9.",
+     "Last digit from 10."
+    ]
+   }
+  },
+  {
+   "id": "mm-p1-x4",
+   "type": "puzzle",
+   "kind": "scaling",
+   "fresh": {
+    "numbers": {
+     "a": [
+      61,
+      97
+     ],
+     "b": [
+      14,
+      48
+     ],
+     "k": [
+      1,
+      2
+     ]
+    },
+    "let": {
+     "d": "a - b"
+    },
+    "where": [
+     "d % 10 > 0"
+    ]
+   },
+   "prompt": "A plan needs {{a}} dollars and you have {{b}}, so you are {{d}} short. The plan and what you have both grow by {{10 * k}} dollars. How much are you short now?",
+   "choices": [
+    "{{d}} dollars",
+    "{{d + 10 * k}} dollars",
+    "{{10 * k}} dollars",
+    "{{d + 20 * k}} dollars"
+   ],
+   "answer": 0,
+   "explanation": "Both numbers moved the same way, so the distance between them is still {{d}}. It would change only if one of them grew more than the other, or if both were multiplied.",
+   "equations": [
+    "mm-slide"
+   ],
+   "module": "mm01"
+  },
+  {
+   "id": "mm-p1-x5",
+   "type": "puzzle",
+   "kind": "limiting-case",
+   "module": "mm01",
+   "prompt": "Two numbers sit just on either side of six hundred. What is the quickest way to find how far apart they are?",
+   "choices": [
+    "Count up through six hundred",
+    "Take away the hundreds, then the tens, then the ones",
+    "Round both and subtract",
+    "Take every digit from 9"
+   ],
+   "answer": 0,
+   "explanation": "The closer they are to the round number, the shorter the two hops: one up to it and one past it.",
+   "equations": [
+    "mm-gap"
+   ]
+  }
+ ]
+}

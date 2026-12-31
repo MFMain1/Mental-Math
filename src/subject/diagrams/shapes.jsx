@@ -1,188 +1,185 @@
 /**
- * Small diagrams for this subject's reference sheet. Each one is a 120 x 72 SVG that shows what
- * its entry says as a picture: a slope, an area, an arrow, a curve. Labels are plain text.
- * Build them from the engine's primitives, then register each one in ./index.js.
+ * Small diagrams for the method sheet. Each one is a 120 x 72 SVG that shows what its entry says
+ * as a picture: hops on a number line, a distance, a digit and its partner. Ones are mint, tens
+ * coral and hundreds violet. Built from the engine's primitives and registered in ./index.js.
  */
-import { C, Frame, Label, Arrow, Axes, curve } from '../../components/diagrams/primitives.jsx'
+import { C, Frame, Label } from '../../components/diagrams/primitives.jsx'
 
-/* ---------------- Sample module ---------------- */
+const ONE = C.lime
+const TEN = C.pink
+const HUNDRED = C.violet
 
-export function Slope() {
+/** The number line itself, with places marked: [{ x, text, color }]. */
+function Line({ y = 48, marks = [] }) {
   return (
-    <Frame label="A straight position graph with a rise-over-run triangle">
-      <Axes x="t" y="x" />
-      <line x1={20} y1={56} x2={104} y2={16} stroke={C.cyan} strokeWidth={2.2} strokeLinecap="round" />
-      <path d="M44 44.6 H80 V27.4" fill="none" stroke={C.amber} strokeWidth={1.5} strokeDasharray="3 2" />
-      <Label x={62} y={53} anchor="middle" color={C.amber} italic>
-        Δt
-      </Label>
-      <Label x={84} y={39} color={C.amber} italic>
-        Δx
-      </Label>
-    </Frame>
-  )
-}
-
-export function Ramp() {
-  return (
-    <Frame label="Velocity rising in a straight line from v zero with slope a">
-      <Axes x="t" y="v" />
-      <line x1={14} y1={48} x2={106} y2={12} stroke={C.cyan} strokeWidth={2.2} strokeLinecap="round" />
-      <circle cx={14} cy={48} r={2.5} fill={C.amber} />
-      <Label x={18} y={58} color={C.amber} italic>
-        v₀
-      </Label>
-      <path d="M60 30 H84 V20.6" fill="none" stroke={C.amber} strokeWidth={1.3} strokeDasharray="3 2" />
-      <Label x={88} y={30} color={C.amber}>
-        slope a
-      </Label>
-    </Frame>
-  )
-}
-
-export function Area() {
-  const f = (x) => 44 - 14 * Math.sin((x - 14) / 22) - (x - 14) * 0.12
-  return (
-    <Frame label="Shaded area under a velocity curve">
-      <Axes x="t" y="v" />
-      <path d={`${curve(f, 14, 100)} L100 62 L14 62 Z`} fill={C.cyan} fillOpacity={0.2} />
-      <path d={curve(f, 14, 100)} fill="none" stroke={C.cyan} strokeWidth={2.2} />
-      <Label x={57} y={56} anchor="middle" color="#e2e8f0">
-        area = Δx
-      </Label>
-    </Frame>
-  )
-}
-
-export function Trapezoid() {
-  return (
-    <Frame label="Area under a rising velocity line split into a rectangle and a triangle">
-      <Axes x="t" y="v" />
-      <rect x={14} y={46} width={86} height={16} fill={C.cyan} fillOpacity={0.22} />
-      <polygon points="14,46 100,46 100,14" fill={C.amber} fillOpacity={0.25} />
-      <line x1={14} y1={46} x2={100} y2={14} stroke={C.cyan} strokeWidth={2.2} />
-      <line x1={100} y1={14} x2={100} y2={62} stroke={C.axis} strokeDasharray="2 2" />
-      <Label x={57} y={57} anchor="middle" color={C.cyan}>
-        v₀t
-      </Label>
-      <Label x={76} y={42} anchor="middle" color={C.amber}>
-        ½at²
-      </Label>
-    </Frame>
-  )
-}
-
-export function Pythagoras() {
-  return (
-    <Frame label="A right triangle with legs A x and A y and the vector as hypotenuse">
-      <line x1={20} y1={60} x2={92} y2={60} stroke={C.amber} strokeWidth={2} strokeDasharray="4 2" />
-      <line x1={92} y1={60} x2={92} y2={12} stroke={C.pink} strokeWidth={2} strokeDasharray="4 2" />
-      <path d="M86 60 V54 H92" fill="none" stroke={C.axis} />
-      <Arrow x1={20} y1={60} x2={92} y2={12} color={C.cyan} width={2.4} />
-      <Label x={56} y={70} anchor="middle" color={C.amber} italic>
-        Aₓ
-      </Label>
-      <Label x={96} y={40} color={C.pink} italic>
-        Ay
-      </Label>
-      <Label x={48} y={32} anchor="middle" color={C.cyan}>
-        |A|
-      </Label>
-    </Frame>
-  )
-}
-
-export function Components() {
-  return (
-    <Frame label="A vector at angle theta with its shadows on the x and y axes">
-      <Axes />
-      <line x1={90} y1={16} x2={90} y2={62} stroke={C.axis} strokeDasharray="2 2" />
-      <line x1={14} y1={16} x2={90} y2={16} stroke={C.axis} strokeDasharray="2 2" />
-      <line x1={14} y1={62} x2={90} y2={62} stroke={C.amber} strokeWidth={3} />
-      <line x1={14} y1={62} x2={14} y2={16} stroke={C.pink} strokeWidth={3} />
-      <Arrow x1={14} y1={62} x2={90} y2={16} color={C.cyan} width={2.2} />
-      <path d="M30 62 A16 16 0 0 0 27.7 53.7" fill="none" stroke={C.text} />
-      <Label x={33} y={58} italic>
-        θ
-      </Label>
-      <Label x={52} y={70} anchor="middle" color={C.amber}>
-        A cos θ
-      </Label>
-      <Label x={17} y={34} color={C.pink}>
-        A sin θ
-      </Label>
-    </Frame>
-  )
-}
-
-export function TipToTail() {
-  return (
-    <Frame label="Vector A then vector B, and their sum from start to finish">
-      <Arrow x1={14} y1={60} x2={62} y2={44} color={C.cyan} width={2.2} />
-      <Arrow x1={62} y1={44} x2={98} y2={10} color={C.amber} width={2.2} />
-      <Arrow x1={14} y1={60} x2={98} y2={10} color={C.pink} width={2.2} dash="4 2" />
-      <Label x={40} y={62} color={C.cyan} italic>
-        A
-      </Label>
-      <Label x={86} y={34} color={C.amber} italic>
-        B
-      </Label>
-      <Label x={42} y={30} color={C.pink}>
-        A + B
-      </Label>
-    </Frame>
-  )
-}
-
-const arc = (x) => 62 - 50 * (1 - ((x - 60) / 48) ** 2)
-
-export function Projectile() {
-  return (
-    <Frame label="A parabolic flight path with horizontal and vertical launch velocity">
-      <line x1={6} y1={62} x2={114} y2={62} stroke={C.axis} />
-      <path d={curve(arc, 12, 108)} fill="none" stroke={C.cyan} strokeWidth={2} />
-      {[24, 36, 48, 60, 72, 84, 96].map((x) => (
-        <circle key={x} cx={x} cy={arc(x)} r={1.6} fill="#e2e8f0" />
+    <g>
+      <line x1={6} y1={y} x2={114} y2={y} stroke={C.axis} strokeWidth={1.2} />
+      {marks.map((m) => (
+        <g key={m.x}>
+          <circle cx={m.x} cy={y} r={2.4} fill={m.color ?? C.text} />
+          <Label x={m.x} y={y + 12} anchor="middle" color={m.color}>
+            {m.text}
+          </Label>
+        </g>
       ))}
-      <Arrow x1={12} y1={62} x2={34} y2={62} color={C.amber} width={2} />
-      <Arrow x1={12} y1={62} x2={12} y2={36} color={C.pink} width={2} />
-      <Label x={36} y={70} color={C.amber} italic>
-        vₓ t
+    </g>
+  )
+}
+
+/** A hop from x1 to x2 with its size written over it (or under it). */
+function Hop({ x1, x2, y = 48, h = 20, color = TEN, text }) {
+  const mid = (x1 + x2) / 2
+  return (
+    <g>
+      <path d={`M${x1} ${y} Q${mid} ${y - 2 * h} ${x2} ${y}`} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" />
+      <Label x={mid} y={h > 0 ? y - h - 3 : y - h + 9} anchor="middle" color={color}>
+        {text}
       </Label>
-      <Label x={66} y={54} anchor="middle" color={C.pink} italic>
-        vy t − ½gt²
+    </g>
+  )
+}
+
+/* ---------------- Module 1: add and subtract from the left ---------------- */
+
+export function TensThenOnes() {
+  return (
+    <Frame label="From 48, a long hop of 30 to 78, then a short hop of 6 to 84">
+      <Line marks={[{ x: 14, text: '48' }, { x: 78, text: '78', color: TEN }, { x: 102, text: '84', color: ONE }]} />
+      <Hop x1={14} x2={78} text="+30" />
+      <Hop x1={78} x2={102} h={14} color={ONE} text="+6" />
+    </Frame>
+  )
+}
+
+function Bar({ x, y, w, color, text }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={14} rx={4} fill={color} fillOpacity={0.3} stroke={color} strokeWidth={1.2} />
+      <Label x={x + w / 2} y={y + 10} anchor="middle" color={color}>
+        {text}
+      </Label>
+    </g>
+  )
+}
+
+export function SwapOrder() {
+  return (
+    <Frame label="Two bars, 17 then 68 and 68 then 17, with the same total length">
+      <Bar x={10} y={14} w={24} color={ONE} text="17" />
+      <Bar x={35} y={14} w={75} color={TEN} text="68" />
+      <Bar x={10} y={42} w={75} color={TEN} text="68" />
+      <Bar x={86} y={42} w={24} color={ONE} text="17" />
+    </Frame>
+  )
+}
+
+export function SizeFromTens() {
+  return (
+    <Frame label="A floor of 70 set by the tens, with a band of 18 above it for the ones">
+      <Line marks={[{ x: 58, text: '70', color: TEN }, { x: 104, text: '88', color: ONE }]} />
+      <rect x={58} y={36} width={46} height={12} rx={3} fill={ONE} fillOpacity={0.25} />
+      <Hop x1={8} x2={58} text="tens" />
+      <Label x={81} y={31} anchor="middle" color={ONE}>
+        ones
       </Label>
     </Frame>
   )
 }
 
-export function Range() {
+export function Overshoot() {
   return (
-    <Frame label="A parabolic flight path with its range marked along the ground">
-      <line x1={6} y1={58} x2={114} y2={58} stroke={C.axis} />
-      <path d={curve((x) => arc(x) - 4, 12, 108)} fill="none" stroke={C.cyan} strokeWidth={2} />
-      <Arrow x1={60} y1={66} x2={12} y2={66} color={C.amber} width={1.4} />
-      <Arrow x1={60} y1={66} x2={108} y2={66} color={C.amber} width={1.4} />
-      <Label x={60} y={52} anchor="middle" color={C.amber} italic>
-        R
+    <Frame label="From 48, a hop of 40 to 88, then a step back of 1 to 87">
+      <Line y={42} marks={[{ x: 12, text: '48' }]} />
+      <Hop x1={12} x2={102} y={42} h={24} text="+40" />
+      <path d="M102 42 Q95 58 88 42" fill="none" stroke={ONE} strokeWidth={2} strokeLinecap="round" />
+      <circle cx={88} cy={42} r={2.6} fill={ONE} />
+      <Label x={95} y={62} anchor="middle" color={ONE}>
+        −1
       </Label>
     </Frame>
   )
 }
 
-export function Apex() {
+export function MoveAcross() {
   return (
-    <Frame label="A parabolic flight path with its peak height marked">
-      <line x1={6} y1={62} x2={114} y2={62} stroke={C.axis} />
-      <path d={curve(arc, 12, 108)} fill="none" stroke={C.cyan} strokeWidth={2} />
-      <Arrow x1={60} y1={62} x2={60} y2={14} color={C.amber} width={1.4} />
-      <Label x={64} y={42} color={C.amber} italic>
-        H
+    <Frame label="Two towers, 48 and 37. Two units move across, and they become 50 and 35">
+      <Bar x={10} y={14} w={56} color={TEN} text="48" />
+      <Bar x={68} y={14} w={42} color={HUNDRED} text="37" />
+      <Bar x={10} y={42} w={62} color={TEN} text="50" />
+      <Bar x={74} y={42} w={36} color={HUNDRED} text="35" />
+      <path d="M72 30 H66" stroke={ONE} strokeWidth={2} strokeLinecap="round" />
+      <path d="M66 30 l3 -2.5 M66 30 l3 2.5" stroke={ONE} strokeWidth={1.6} strokeLinecap="round" />
+      <Label x={77} y={38} color={ONE}>
+        2
       </Label>
-      <Arrow x1={60} y1={12} x2={80} y2={12} color={C.pink} width={1.6} />
-      <Label x={84} y={15} color={C.pink} italic>
-        vy = 0
+    </Frame>
+  )
+}
+
+export function CountUp() {
+  return (
+    <Frame label="From 47, a short hop of 3 to 50, then a long hop of 33 to 83">
+      <Line marks={[{ x: 12, text: '47' }, { x: 32, text: '50', color: ONE }, { x: 106, text: '83', color: TEN }]} />
+      <Hop x1={12} x2={32} h={13} color={ONE} text="+3" />
+      <Hop x1={32} x2={106} h={22} text="+33" />
+    </Frame>
+  )
+}
+
+export function SlideBoth() {
+  const gap = (x, y, l, r, color) => (
+    <g>
+      <line x1={x} y1={y} x2={x + 66} y2={y} stroke={color} strokeWidth={4} strokeLinecap="round" strokeOpacity={0.55} />
+      <Label x={x - 4} y={y + 3} anchor="end" color={color}>
+        {l}
       </Label>
+      <Label x={x + 71} y={y + 3} color={color}>
+        {r}
+      </Label>
+    </g>
+  )
+  return (
+    <Frame label="The gap from 47 to 83 slides right by 3 and becomes the gap from 50 to 86">
+      {gap(16, 20, '47', '83', TEN)}
+      {gap(26, 52, '50', '86', ONE)}
+      <path d="M48 31 L56 41 M56 41 l-5 -1.4 M56 41 l-0.6 -5" fill="none" stroke={C.text} strokeWidth={1.4} strokeLinecap="round" />
+      <Label x={62} y={39}>+3 each</Label>
+    </Frame>
+  )
+}
+
+export function TakeFromLeft() {
+  return (
+    <Frame label="From 87, a long hop back of 30 to 57, then a short hop back of 4 to 53">
+      <Line marks={[{ x: 14, text: '53', color: ONE }, { x: 36, text: '57', color: TEN }, { x: 104, text: '87' }]} />
+      <Hop x1={104} x2={36} h={22} text="−30" />
+      <Hop x1={36} x2={14} h={13} color={ONE} text="−4" />
+    </Frame>
+  )
+}
+
+export function NinesThenTen() {
+  const cols = [
+    ['6', '3', '9', HUNDRED],
+    ['3', '6', '9', TEN],
+    ['7', '3', '10', ONE],
+  ]
+  return (
+    <Frame label="The digits 6, 3, 7 with their partners 3, 6, 3, which make 9, 9 and 10">
+      {cols.map(([top, low, sum, color], i) => (
+        <g key={sum + top}>
+          <Label x={30 + i * 30} y={20} anchor="middle" size={13} color={color}>
+            {top}
+          </Label>
+          <Label x={30 + i * 30} y={38} anchor="middle" size={13} color={color}>
+            {low}
+          </Label>
+          <line x1={20 + i * 30} y1={44} x2={40 + i * 30} y2={44} stroke={C.axis} strokeWidth={1} />
+          <Label x={30 + i * 30} y={57} anchor="middle" size={10}>
+            {sum}
+          </Label>
+        </g>
+      ))}
     </Frame>
   )
 }

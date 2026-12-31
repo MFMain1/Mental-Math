@@ -104,11 +104,10 @@ export default {
   /* Timed practice                                                      */
   /* ------------------------------------------------------------------ */
 
-  // For subjects that need speed as well as understanding: a sprint on Home with fresh problems
-  // from the skills in src/subject/data/practice.json. Off until Module 1 brings the first real
-  // skills: the starting skill check can only be taken once.
+  // Speed matters here as well as understanding: a sprint on Home with fresh problems from the
+  // skills in src/subject/data/practice.json, a skill check of 20 problems and a speed record.
   practice: {
-    enabled: false,
+    enabled: true,
     seconds: 120, // length of a sprint
   },
 
