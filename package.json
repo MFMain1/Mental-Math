@@ -1,8 +1,8 @@
 {
-  "name": "learning-app-template",
+  "name": "mental-math",
   "private": true,
   "version": "1.0.0",
-  "description": "Offline-first iPhone learning app template: micro-lessons, guided practice, spaced review and exams. One config file per subject.",
+  "description": "Mental Math: an offline-first iPhone app that teaches arithmetic, percentages and estimates done in your head.",
   "type": "module",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"

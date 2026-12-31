@@ -1,20 +1,41 @@
 /*
- * Accent color for this subject: buttons, progress bars, the active tab and highlights.
- * To change it, replace the five values below with another palette, for example:
+ * Look for Mental Math: cool charcoal with a coral accent, like abacus beads on a slate (Physics is
+ * cyan on navy, AI is neon green on near-black, Philosophy is red ink on brown).
  *
- *   emerald: 95% 0.052 163.051 | 90.5% 0.093 164.15  | 84.5% 0.143 164.978 | 76.5% 0.177 163.223 | 69.6% 0.17 162.48
- *   amber:   96.2% 0.059 95.617 | 92.4% 0.12 95.746  | 87.9% 0.169 91.605  | 82.8% 0.189 84.429  | 76.9% 0.188 70.08
- *   violet:  94.3% 0.029 294.588 | 89.4% 0.057 293.283 | 81.1% 0.111 293.571 | 70.2% 0.183 293.541 | 60.6% 0.25 292.717
- *   rose:    94.1% 0.03 12.58   | 89.2% 0.058 10.001  | 81% 0.117 11.638    | 71.2% 0.194 13.428  | 64.5% 0.246 16.439
- *   sky:     95.1% 0.026 236.824 | 90.1% 0.058 230.902 | 82.8% 0.111 230.318 | 74.6% 0.16 232.661 | 68.5% 0.169 237.323
- *
- * (Shades 100, 200, 300, 400 and 500 from Tailwind's palette. The default below is cyan.)
- * Also set the first entry of theme.phaseColors in src/subject/config.js to a matching hex color.
+ * Accent color: buttons, progress bars, the active tab and highlights. Not amber, because the
+ * engine marks a missed answer in amber. Keep the first entry of theme.phaseColors in
+ * src/subject/config.js equal to accent-400.
  */
 @theme static {
-  --color-accent-100: oklch(95.6% 0.045 203.388);
-  --color-accent-200: oklch(91.7% 0.08 205.041);
-  --color-accent-300: oklch(86.5% 0.127 207.078);
-  --color-accent-400: oklch(78.9% 0.154 211.53);
-  --color-accent-500: oklch(71.5% 0.143 215.221);
+  --color-accent-100: #ffe5e3;
+  --color-accent-200: #ffcbc8;
+  --color-accent-300: #ffa29e;
+  --color-accent-400: #fa7470;
+  --color-accent-500: #e4544f;
+}
+
+/*
+ * Background "ink" shades in cool charcoal, with the engine's slate text turned neutral. Plain CSS
+ * outside any layer, so it wins over the engine's defaults in src/index.css without changing them.
+ * Keep theme.background in src/subject/config.js equal to ink-900.
+ */
+:root {
+  --color-ink-950: #0d0f12;
+  --color-ink-900: #15181d;
+  --color-ink-850: #1a1e24;
+  --color-ink-800: #22272f;
+  --color-ink-700: #303742;
+  --color-ink-600: #45505e;
+
+  --color-slate-100: #f3f5f7;
+  --color-slate-200: #e4e8ed;
+  --color-slate-300: #cdd3db;
+  --color-slate-400: #a3acb9;
+  --color-slate-500: #7f8997;
+  --color-slate-600: #5d6673;
+  --color-slate-700: #414a56;
+}
+
+html body {
+  color: #e4e8ed;
 }
