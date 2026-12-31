@@ -26,7 +26,10 @@ Place value keeps one color in every picture: ones are mint (`lime` in the drawi
 - Storage id: mental-math (never change it).
 - Ids: modules are mm01 to mm14, lessons mm01-l1 and so on, module exams mm01-x1, questions start with their lesson id, and phase exams are mm-phase1-exam to mm-phase5-exam. Never use module01, m01-, p1- or phase1-exam: the template's sample lesson used them while this app was already live, so a save can hold them.
 - Fresh numbers: a drill draws new numbers each time it is asked (the `fresh` block), so a repeat tests the skill and not memory.
-- Timed practice: a 2-minute sprint every day, a skill check of about 20 problems before Lesson 1 and after each phase, and a speed record by skill. It stays off (`practice.enabled`) until Module 1 brings the first real skills. Skill ids in `practice.json` are the key of the speed record, so never rename one.
+- Timed practice: a 2-minute sprint every day, a skill check of about 20 problems before Lesson 1 and after each phase, and a speed record by skill. On since Module 1. Skill ids in `practice.json` are the key of the speed record, so never rename one.
+- Skill check: 10 skills from across the plan, each asked twice, in a fixed order. It measures the same thing every time, so do not change the list once it has shipped. Skills whose lesson is not written yet are in the check and stay out of the sprint until that lesson exists. A new module adds the skill's lesson, and can add new skills to the sprint without touching the check.
+- Open from the start in the sprint: adding two digits and subtracting two digits.
+- Target times (`par`) are first guesses. Revisit them once there is a real speed record to look at.
 - Accuracy first: a skill shows a target time only after 9 of 10 right.
 - Choosing the method: practice mixes skills and asks which method fits before asking for the answer.
 - Reference sheet: called Methods, one entry per method with its picture and the reason it works.
@@ -40,7 +43,11 @@ Place value keeps one color in every picture: ones are mint (`lime` in the drawi
 
 ## Curriculum status
 
-5 phases, 14 modules, 48 lessons, agreed 31Dec2026. None are written yet. All 14 show on the Path tab, with planned lesson titles in `src/subject/data/curriculum.json`. Module 1 is next. It also replaces the template's sample simulations and diagrams, which are still in the folder but not used.
+5 phases, 14 modules, 48 lessons, agreed 31Dec2026. All 14 show on the Path tab, with planned lesson titles in `src/subject/data/curriculum.json`.
+
+Written: Module 1 (4 lessons, module exam, first 5 questions of the Phase 1 exam). Module 2 is next.
+
+The number line simulation (`sims/numberLine.js`) has five modes: hop, round, split, gap and change. Module 5 can reuse hop for running totals.
 
 1. Numbers you can see: 1 Add and subtract from the left, 2 Multiply by cutting rectangles, 3 Divide by finding the missing side.
 2. Bigger numbers: 4 Two digits times two digits, 5 Long sums without paper.
@@ -48,4 +55,6 @@ Place value keeps one color in every picture: ones are mint (`lime` in the drawi
 4. Estimating: 9 Rounding on purpose, 10 Powers of ten, 11 Fermi estimates.
 5. Growth, roots and chance: 12 Doubling and halving, 13 Roots and logarithms, 14 Averages and odds.
 
-Sources checked so far: Secrets of Mental Math (Benjamin and Shermer), chapters 1 to 5, for Modules 1 to 4 and 9. Street-Fighting Mathematics (Mahajan), chapters 3 and 5, for Modules 9 and 10. Guesstimation (Weinstein and Adam), chapters 1 and 2, for Modules 10 and 11. Modules 5 to 8 and 12 to 14 still need sources.
+Sources used in Module 1: Secrets of Mental Math, chapter 1; Prealgebra 2e (OpenStax), sections 1.2 and 1.3; Adding It Up (National Research Council), chapter 6; Knowing and Teaching Elementary Mathematics (Ma), chapter 1; the United States Mint lesson on counting up change; Wikipedia on the Pascaline.
+
+Checked for later modules: Secrets of Mental Math (Benjamin and Shermer), chapters 2 to 5, for Modules 2 to 4 and 9. Street-Fighting Mathematics (Mahajan), chapters 3 and 5, for Modules 9 and 10. Guesstimation (Weinstein and Adam), chapters 1 and 2, for Modules 10 and 11. Modules 5 to 8 and 12 to 14 still need sources.

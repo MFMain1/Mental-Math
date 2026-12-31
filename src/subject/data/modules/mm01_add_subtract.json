@@ -1,0 +1,2747 @@
+{
+ "id": "mm01",
+ "number": 1,
+ "phase": "phase1",
+ "title": "Add and subtract from the left",
+ "subtitle": "Four ways to move along a number line, and how to pick one",
+ "prerequisites": [],
+ "equations": [
+  {
+   "id": "mm-left",
+   "lesson": "mm01-l1",
+   "name": "Add from the left",
+   "tex": "48 + 36 \\;\\to\\; 78 \\;\\to\\; 84",
+   "meaning": "Add the tens, say the total, then add the ones. You hold one number, and it starts out close to the answer.",
+   "diagram": "tens-then-ones"
+  },
+  {
+   "id": "mm-swap",
+   "lesson": "mm01-l1",
+   "name": "Start from the bigger number",
+   "tex": "17 + 68 = 68 + 17",
+   "meaning": "Order does not change a sum. Stand on the bigger number and let the smaller one do the walking.",
+   "diagram": "swap-order"
+  },
+  {
+   "id": "mm-size",
+   "lesson": "mm01-l1",
+   "name": "The tens give the size",
+   "tex": "70 \\;\\le\\; 48 + 36 \\;\\le\\; 70 + 18",
+   "meaning": "The tens alone put you close. Two ones digits can add 18 at most, so you know the size before you finish.",
+   "diagram": "size-from-tens"
+  },
+  {
+   "id": "mm-round-up",
+   "lesson": "mm01-l2",
+   "name": "Overshoot and step back",
+   "tex": "48 + 39 = 48 + 40 - 1",
+   "meaning": "Add the round number just above, then give back the extra. Best when a number ends in 7, 8 or 9.",
+   "diagram": "overshoot"
+  },
+  {
+   "id": "mm-shift",
+   "lesson": "mm01-l2",
+   "name": "Move a little across",
+   "tex": "48 + 37 = 50 + 35",
+   "meaning": "What one number gains, the other gives up, so the total stays. Move just enough to make one of them round.",
+   "diagram": "move-across"
+  },
+  {
+   "id": "mm-gap",
+   "lesson": "mm01-l3",
+   "name": "Count up the distance",
+   "tex": "47 \\xrightarrow{+3} 50 \\xrightarrow{+33} 83",
+   "meaning": "A difference is how far apart two numbers are. Go up to the next round number, then the rest of the way.",
+   "diagram": "count-up"
+  },
+  {
+   "id": "mm-slide",
+   "lesson": "mm01-l3",
+   "name": "Slide both numbers",
+   "tex": "83 - 47 = 86 - 50",
+   "meaning": "Move both numbers the same way and the distance holds. Slide until the one you take away is round.",
+   "diagram": "slide-both"
+  },
+  {
+   "id": "mm-take-left",
+   "lesson": "mm01-l3",
+   "name": "Take away from the left",
+   "tex": "87 - 34 \\;\\to\\; 57 \\;\\to\\; 53",
+   "meaning": "Take away the tens, then the ones. Best when no digit needs to borrow.",
+   "diagram": "take-from-left"
+  },
+  {
+   "id": "mm-nines",
+   "lesson": "mm01-l4",
+   "name": "Nines, then a ten",
+   "tex": "\\begin{array}{rccc} & 9 & 9 & 10 \\\\ - & 6 & 3 & 7 \\\\ \\hline & 3 & 6 & 3 \\end{array}",
+   "meaning": "From 100 or 1,000, take each digit from 9 and the last one that is not zero from 10. Nothing is borrowed.",
+   "diagram": "nines-then-ten"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "mm01-l1",
+   "title": "Big parts first",
+   "summary": "Add the tens before the ones and hold one number",
+   "minutes": 8,
+   "hook": {
+    "image": "Two friends are splitting a check. One plate comes to 48 dollars, the other to 36, and everyone is looking at you. You reach for the ones, eight plus six, and by the time you carry the one you have lost the rest.",
+    "wonder": "You did what you were taught, and it works well on paper. Paper remembers the carried one for you. In your head that little one has to be held while you work on something else, and it is usually what gets dropped.",
+    "relational": "An answer is close or far only compared with what is at stake. For splitting a check, knowing it is a bit over 78 settles most of the question. So it makes sense to find the big part first and the small part last."
+   },
+   "steps": [
+    {
+     "id": "mm01-l1-i1",
+     "type": "intuition",
+     "title": "Long hops, then a short one",
+     "doing": "Drag the coral bead to the right until the top line reads 48 + 36. The long hops are tens and the short one is the ones. Then turn on Ones first, and compare the first number you would say out loud.",
+     "sim": {
+      "type": "number-line",
+      "params": {
+       "mode": "hop",
+       "start": 48,
+       "end": 48,
+       "lo": 40,
+       "hi": 100
+      },
+      "controls": [
+       {
+        "type": "toggle",
+        "param": "onesFirst",
+        "label": "Ones first"
+       },
+       {
+        "type": "button",
+        "action": "reset",
+        "label": "Reset"
+       }
+      ]
+     },
+     "geometry": {
+      "see": "Both routes end at 84, because the same hops are laid end to end in another order. With the long hops first you say 78, and you are nearly there. With the short hop first you say 54, which tells you little about where you will land."
+     },
+     "toy": "Start at 20 and add 13. One hop of ten takes you to 30, and three more steps take you to 33. You said two numbers, and the second one is the answer.",
+     "what": "Break the second number into tens and ones. Add the tens, say the total, then add the ones: $48 + 30 = 78$, and $78 + 6 = 84$.",
+     "measures": "Each number is a place on the line. The plus sign means walk to the right by that much, so a sum is the place where the walk ends.",
+     "why": "From the left you hold one number, the total so far, and it is close to the answer after a single step. You also find the digits in the order you say them.",
+     "everyday": "Two bills come to 48 and 36 dollars. Say 78, then 84. If someone interrupts you after the first step, you still know the total is a little over 78 dollars.",
+     "equation": "48 + 36 \\;=\\; 78 + 6 \\;=\\; 84",
+     "equationNote": "The 30 went in first. Only one number changes as you read along: 48, then 78, then 84.",
+     "names": [
+      {
+       "term": "place value",
+       "plain": "a digit is worth more the further left it stands, so the 3 in 36 is worth 30"
+      },
+      {
+       "term": "partial sum",
+       "plain": "the total so far, partway through adding"
+      }
+     ],
+     "sanity": [
+      {
+       "kind": "limit",
+       "ask": "What if the second number has no ones at all, like 30?",
+       "answer": "One step and you are done: $48 + 30 = 78$. The ones step adds nothing."
+      },
+      {
+       "kind": "scaling",
+       "ask": "Make both numbers ten times bigger: $480 + 360$. What happens to the walk?",
+       "answer": "Every hop is ten times as long, so you say 780, then 840. The answer is ten times bigger too."
+      }
+     ]
+    },
+    {
+     "id": "mm01-l1-d1",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "a": [
+        31,
+        78
+       ],
+       "b": [
+        11,
+        58
+       ]
+      },
+      "let": {
+       "oa": "a % 10",
+       "ob": "b % 10",
+       "tb": "b - ob",
+       "mid": "a + tb",
+       "sum": "a + b"
+      },
+      "where": [
+       "oa > 0",
+       "ob > 0",
+       "oa + ob < 10",
+       "a > b",
+       "sum < 100"
+      ]
+     },
+     "prompt": "What is ${{a}} + {{b}}$?",
+     "answer": "{{sum}}",
+     "shortcut": "Say {{mid}}, then {{sum}}. Tens first, ones last.",
+     "plan": {
+      "find": "The sum of the two numbers.",
+      "known": [
+       "The first number is {{a}}",
+       "The second number is {{b}}"
+      ],
+      "pick": [
+       {
+        "eq": "mm-left",
+        "use": true,
+        "why": "Two short steps: the tens of {{b}}, then its ones."
+       },
+       {
+        "eq": "mm-swap",
+        "use": false,
+        "why": "The bigger number already comes first, so there is nothing to swap."
+       },
+       {
+        "eq": "mm-size",
+        "use": false,
+        "why": "It gives the size, which is a good check at the end. The question wants the exact sum."
+       }
+      ],
+      "strategy": [
+       "Add the tens: {{a}} and {{tb}}.",
+       "Say that total out loud, then add {{ob}}."
+      ],
+      "numbers": [
+       {
+        "ask": "Tens first. What is ${{a}} + {{tb}}$?",
+        "answer": "{{mid}}",
+        "line": "${{a}} + {{tb}} = {{mid}}$",
+        "hint": "Only the tens digit of {{a}} changes.",
+        "why": "This is the one number you have to hold, and it is already close to the answer.",
+        "setup": "${{a}} + {{tb}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l1-d2",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "a": [
+        35,
+        89
+       ],
+       "b": [
+        15,
+        59
+       ]
+      },
+      "let": {
+       "oa": "a % 10",
+       "ob": "b % 10",
+       "tb": "b - ob",
+       "mid": "a + tb",
+       "sum": "a + b"
+      },
+      "where": [
+       "oa + ob > 10",
+       "ob > 1",
+       "ob < 9",
+       "a > b + 5"
+      ]
+     },
+     "prompt": "Two bills come to {{a}} and {{b}} dollars. What is the total?",
+     "answer": "{{sum}}",
+     "unit": "dollars",
+     "shortcut": "Say {{mid}}, then {{sum}}. The carry takes care of itself, because {{ob}} more than {{mid}} is a place on the line, not a digit to write down.",
+     "plan": {
+      "find": "The total of both bills, in dollars.",
+      "known": [
+       "One bill is {{a}} dollars",
+       "The other is {{b}} dollars"
+      ],
+      "pick": [
+       {
+        "eq": "mm-left",
+        "use": true,
+        "why": "Add the tens of {{b}}, say {{mid}}, then add {{ob}}. You never write a carry."
+       },
+       {
+        "eq": "mm-swap",
+        "use": false,
+        "why": "You are already standing on the bigger number."
+       },
+       {
+        "eq": "mm-size",
+        "use": false,
+        "why": "Good for a rough check. Here you want the exact total."
+       }
+      ],
+      "strategy": [
+       "Start at {{a}} and add {{tb}}.",
+       "From there, add {{ob}}. You will cross into the next ten."
+      ],
+      "numbers": [
+       {
+        "ask": "Tens first. What is ${{a}} + {{tb}}$?",
+        "answer": "{{mid}}",
+        "line": "${{a}} + {{tb}} = {{mid}}$",
+        "hint": "Count up by tens from {{a}}.",
+        "why": "Now the ones have somewhere to go: {{ob}} more than {{mid}}.",
+        "setup": "${{a}} + {{tb}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l1-i2",
+     "type": "intuition",
+     "title": "Let the smaller number do the walking",
+     "doing": "The bead sits at 85, reached by starting at 17 and adding 68. Count the hops. Then turn on Start from 68 and count them again.",
+     "sim": {
+      "type": "number-line",
+      "params": {
+       "mode": "hop",
+       "start": 17,
+       "start2": 68,
+       "end": 85,
+       "lo": 10,
+       "hi": 100
+      },
+      "controls": [
+       {
+        "type": "toggle",
+        "param": "swap",
+        "label": "Start from 68"
+       },
+       {
+        "type": "button",
+        "action": "reset",
+        "label": "Reset"
+       }
+      ]
+     },
+     "geometry": {
+      "see": "The end does not move. Starting from 17 takes six long hops and a step of eight. Starting from 68 takes one long hop and a step of seven. The place is the same, with far less to keep track of."
+     },
+     "toy": "You have 2 stairs climbed and 9 to go, or 9 climbed and 2 to go. You end on the same stair. Counting 10, 11 is quicker than counting 3, 4, 5 and so on.",
+     "what": "Stand on the bigger number and add the smaller one from the left: $68 + 10 = 78$, then $78 + 7 = 85$.",
+     "measures": "$17 + 68$ and $68 + 17$ are the same two lengths laid end to end, so they reach the same place.",
+     "why": "You have to hold the starting number anyway, so let it be the bigger one. Then look at the tens alone, $60 + 10 = 70$. The two ones digits add at least 0 and at most 18, so the answer sits between 70 and 88 before you have worked anything out.",
+     "everyday": "Parking is 17 dollars and dinner is 68. Whatever order the receipts come in, start at 68 and say 78, 85.",
+     "equation": "17 + 68 \\;=\\; 68 + 17 \\;=\\; 85",
+     "equationNote": "Same two lengths, laid end to end in the other order.",
+     "names": [
+      {
+       "term": "commutative property",
+       "plain": "the order of the numbers does not change a sum"
+      }
+     ],
+     "sanity": [
+      {
+       "kind": "limit",
+       "ask": "What is the most that two ones digits can add?",
+       "answer": "Nine and nine make 18. Once you have the tens, you are never more than 18 short of the answer."
+      },
+      {
+       "kind": "scaling",
+       "ask": "Swap $170 + 680$ around. Does the trick still work at ten times the size?",
+       "answer": "Yes: 680, then 780, then 850. Order never matters for a sum, whatever its size."
+      }
+     ]
+    },
+    {
+     "id": "mm01-l1-d3",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "s": [
+        12,
+        29
+       ],
+       "b": [
+        53,
+        88
+       ]
+      },
+      "let": {
+       "os": "s % 10",
+       "ts": "s - os",
+       "ob": "b % 10",
+       "mid": "b + ts",
+       "sum": "b + s"
+      },
+      "where": [
+       "os > 1",
+       "os + ob > 10"
+      ]
+     },
+     "prompt": "Parking costs {{s}} dollars and dinner costs {{b}} dollars. What is the total?",
+     "answer": "{{sum}}",
+     "unit": "dollars",
+     "shortcut": "Stand on {{b}}, then say {{mid}} and {{sum}}.",
+     "plan": {
+      "find": "The total, in dollars.",
+      "known": [
+       "Parking is {{s}} dollars",
+       "Dinner is {{b}} dollars"
+      ],
+      "pick": [
+       {
+        "eq": "mm-swap",
+        "use": true,
+        "why": "The small number comes first here. Start from {{b}}, so you have only {{ts}} and {{os}} to add."
+       },
+       {
+        "eq": "mm-left",
+        "use": true,
+        "why": "Once you stand on {{b}}, add the tens of {{s}}, then its ones."
+       },
+       {
+        "eq": "mm-size",
+        "use": false,
+        "why": "It would tell you the total lies between {{ts + b - ob}} and {{ts + b - ob + 18}}. You want the exact number."
+       }
+      ],
+      "strategy": [
+       "Start from the bigger number, {{b}}.",
+       "Add {{ts}}, say the total, then add {{os}}."
+      ],
+      "numbers": [
+       {
+        "ask": "Stand on {{b}} and add the tens of {{s}}. What is ${{b}} + {{ts}}$?",
+        "answer": "{{mid}}",
+        "line": "${{b}} + {{ts}} = {{mid}}$",
+        "hint": "The ones digit of {{b}} stays as it is.",
+        "why": "One short hop is left, and it is only {{os}} long.",
+        "setup": "${{b}} + {{ts}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l1-p1",
+     "type": "puzzle",
+     "kind": "limiting-case",
+     "fresh": {
+      "numbers": {
+       "t": {
+        "from": 30,
+        "to": 170,
+        "step": 10
+       },
+       "low": [
+        1,
+        6
+       ],
+       "mid": [
+        8,
+        15
+       ],
+       "over": [
+        20,
+        28
+       ]
+      }
+     },
+     "prompt": "The tens of two two-digit numbers add up to {{t}}. Which total is impossible?",
+     "choices": [
+      "{{t + low}}",
+      "{{t + mid}}",
+      "{{t + 18}}",
+      "{{t + over}}"
+     ],
+     "answer": 3,
+     "explanation": "Two ones digits add at most $9 + 9 = 18$. So the total lies between {{t}} and {{t + 18}}, and {{t + over}} is too big.",
+     "equations": [
+      "mm-size"
+     ]
+    },
+    {
+     "id": "mm01-l1-d4",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "a": {
+        "from": 240,
+        "to": 690,
+        "step": 10
+       },
+       "b": {
+        "from": 120,
+        "to": 480,
+        "step": 10
+       }
+      },
+      "let": {
+       "ta": "a % 100",
+       "tb": "b % 100",
+       "hb": "b - tb",
+       "mid": "a + hb",
+       "sum": "a + b"
+      },
+      "where": [
+       "ta > 0",
+       "tb > 0",
+       "ta + tb > 100",
+       "a > b + 20"
+      ]
+     },
+     "prompt": "The first leg of a drive is {{a}} miles and the second is {{b}} miles. How far is that in all?",
+     "answer": "{{sum}}",
+     "unit": "miles",
+     "shortcut": "Say {{mid}}, then {{sum}}. Hundreds first, then tens.",
+     "plan": {
+      "find": "The whole distance, in miles.",
+      "known": [
+       "First leg: {{a}} miles",
+       "Second leg: {{b}} miles"
+      ],
+      "pick": [
+       {
+        "eq": "mm-left",
+        "use": true,
+        "why": "The same method, one place further left: hundreds first, then tens."
+       },
+       {
+        "eq": "mm-swap",
+        "use": false,
+        "why": "The bigger leg already comes first."
+       },
+       {
+        "eq": "mm-size",
+        "use": false,
+        "why": "It would give the rough size. The question wants the exact distance."
+       }
+      ],
+      "strategy": [
+       "Add the hundreds of {{b}}: start at {{a}} and go up by {{hb}}.",
+       "Then add the {{tb}} that is left."
+      ],
+      "numbers": [
+       {
+        "ask": "Hundreds first. What is ${{a}} + {{hb}}$?",
+        "answer": "{{mid}}",
+        "line": "${{a}} + {{hb}} = {{mid}}$",
+        "hint": "Only the hundreds digit changes.",
+        "why": "You already know the drive is a little over {{mid}} miles.",
+        "setup": "${{a}} + {{hb}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l1-p2",
+     "type": "puzzle",
+     "kind": "scaling",
+     "fresh": {
+      "numbers": {
+       "a": [
+        31,
+        78
+       ],
+       "b": [
+        13,
+        59
+       ]
+      },
+      "let": {
+       "sum": "a + b"
+      },
+      "where": [
+       "a % 10 > 0",
+       "b % 10 > 0",
+       "a > b"
+      ]
+     },
+     "prompt": "You know that ${{a}} + {{b}} = {{sum}}$. What is ${{10 * a}} + {{10 * b}}$?",
+     "choices": [
+      "{{10 * sum}}",
+      "{{sum + 10}}",
+      "{{sum + 20}}",
+      "{{100 * sum}}"
+     ],
+     "answer": 0,
+     "explanation": "Both lengths are ten times as long, so the place where they end is ten times as far: {{10 * sum}}. One small sum gives you a whole family of bigger ones.",
+     "equations": [
+      "mm-left"
+     ]
+    },
+    {
+     "id": "mm01-l1-p3",
+     "type": "puzzle",
+     "kind": "target",
+     "prompt": "Work out 57 + 28 in your head, then drag the bead to the answer. The sum is hidden this time.",
+     "hint": "The number under the bead tells you where it is.",
+     "sim": {
+      "type": "number-line",
+      "params": {
+       "mode": "hop",
+       "start": 57,
+       "end": 57,
+       "lo": 50,
+       "hi": 100,
+       "quiet": true
+      },
+      "controls": [
+       {
+        "type": "button",
+        "action": "reset",
+        "label": "Reset"
+       }
+      ]
+     },
+     "goal": {
+      "key": "sum",
+      "target": 85,
+      "answerText": "85: say 77, then 85"
+     },
+     "explanation": "From 57, two hops of ten reach 77, and 8 more reach 85. The tens did most of the traveling.",
+     "equations": [
+      "mm-left"
+     ]
+    }
+   ],
+   "deepDive": {
+    "sections": [
+     {
+      "title": "Why paper goes the other way",
+      "body": [
+       "The written method starts with the ones because of the carry. A carry changes the digit to its left, so on paper you want to know it before you write that digit down. Going from the left on paper would mean erasing.",
+       "In your head there is nothing to erase. You replace 78 with 84 and move on. The two methods add the same pieces. They differ in what you have to remember along the way: a column of digits and a carry, or one running total."
+      ]
+     },
+     {
+      "title": "The size comes free",
+      "body": [
+       "The tens alone give a floor. The ones can lift it by 18 at most. So for any two two-digit numbers you can name a window of 18 that holds the answer, before any careful work.",
+       "This is worth a habit. A slip in the tens is an error of ten or more, and the window catches it. A slip in the ones costs a few dollars. Checking the big part first protects you from the expensive mistakes."
+      ]
+     }
+    ],
+    "reading": [
+     {
+      "source": "Secrets of Mental Math, Arthur Benjamin and Michael Shermer",
+      "where": "Chapter 1, A Little Give and Take: Mental Addition and Subtraction",
+      "why": "The left to right method in full, with two-digit and three-digit practice sets.",
+      "url": "https://www.perlego.com/book/3708292/think-like-a-maths-genius-the-art-of-calculating-in-your-head-pdf"
+     },
+     {
+      "source": "Prealgebra 2e, OpenStax",
+      "where": "Section 1.2, Add Whole Numbers",
+      "why": "Place value, the written method and the commutative property, free to read online.",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/1-2-add-whole-numbers"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mm01-l2",
+   "title": "Borrow to make a round number",
+   "summary": "Overshoot to an easy number, then settle up",
+   "minutes": 8,
+   "hook": {
+    "image": "Shelf prices love to end in nine: 19, 29, 39. That nine looks like the worst digit to add, because it forces a carry nearly every time. It is the easiest, because every one of those prices sits one step below a round number.",
+    "wonder": "The Romans often wrote nine as IX, which reads as one before ten. Read a price tag that way and the carry never comes up. Add the ten you would like to have, then hand back the one you borrowed.",
+    "relational": "Thirty-nine is far from zero and very close to forty. Whether a number is easy or hard depends on its neighbors, so before you add anything, look for the nearest round one."
+   },
+   "steps": [
+    {
+     "id": "mm01-l2-i1",
+     "type": "intuition",
+     "title": "Go past it, then step back",
+     "doing": "Drag the bead until the top line reads 48 + 39. The coral hops go past the target to a round number of tens, and the mint step comes back. Then add 38, 37 and 34, and watch the step back grow.",
+     "sim": {
+      "type": "number-line",
+      "params": {
+       "mode": "round",
+       "start": 48,
+       "end": 48,
+       "lo": 40,
+       "hi": 100
+      },
+      "controls": [
+       {
+        "type": "button",
+        "action": "reset",
+        "label": "Reset"
+       }
+      ]
+     },
+     "geometry": {
+      "see": "Adding 39 is four long hops and one small step back. The closer the number is to the next ten, the smaller the step back. By 34 the step back is longer than the short hop it replaced, so there the overshoot no longer helps."
+     },
+     "toy": "You owe 9 and hand over a 10. You get 1 back. You never had to count out nine.",
+     "what": "Add the round number just above, then give back the extra: $48 + 40 = 88$, then $88 - 1 = 87$.",
+     "measures": "The coral length is what you added, 40. The mint step is the extra, 1. The bead stands at the true total.",
+     "why": "Adding a round number changes only the tens digit, so it is the easiest kind of sum. The step back is one small digit you can see at a glance. Two easy moves take the place of one hard one.",
+     "everyday": "Dinner is 48 dollars and a ticket is 39. Say 88, then 87. A 145 dollar hotel and a 198 dollar flight go the same way: 345, then 343.",
+     "equation": "48 + 39 \\;=\\; 48 + 40 - 1 \\;=\\; 87",
+     "equationNote": "You borrowed 1 to turn 39 into 40, so you pay 1 back.",
+     "names": [
+      {
+       "term": "compensation",
+       "plain": "adding too much on purpose, then giving the extra back"
+      }
+     ],
+     "sanity": [
+      {
+       "kind": "limit",
+       "ask": "What if the number is already round, like 40?",
+       "answer": "Nothing was borrowed, so nothing goes back: $48 + 40 = 88$, done."
+      },
+      {
+       "kind": "scaling",
+       "ask": "What is the step back in $480 + 390$?",
+       "answer": "Ten times as long: $480 + 400 - 10 = 870$. The whole picture grew by ten, the step back included."
+      }
+     ]
+    },
+    {
+     "id": "mm01-l2-d1",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "a": [
+        23,
+        78
+       ],
+       "t": [
+        2,
+        6
+       ],
+       "k": [
+        1,
+        2
+       ]
+      },
+      "let": {
+       "r": "10 * t",
+       "b": "r - k",
+       "over": "a + r",
+       "sum": "a + b"
+      },
+      "where": [
+       "a % 10 >= k",
+       "a % 10 > 1"
+      ]
+     },
+     "prompt": "A meal costs {{a}} dollars and a ticket costs {{b}} dollars. What is the total?",
+     "answer": "{{sum}}",
+     "unit": "dollars",
+     "shortcut": "{{b}} is {{r}} minus {{k}}. Say {{over}}, then {{sum}}.",
+     "plan": {
+      "find": "The total, in dollars.",
+      "known": [
+       "The meal is {{a}} dollars",
+       "The ticket is {{b}} dollars, {{k}} below a round number"
+      ],
+      "pick": [
+       {
+        "eq": "mm-round-up",
+        "use": true,
+        "why": "{{b}} sits just {{k}} below {{r}}, so the step back is tiny."
+       },
+       {
+        "eq": "mm-left",
+        "use": "alt",
+        "why": "It works, with a longer second step: {{a + r - 10}}, then {{10 - k}} more."
+       },
+       {
+        "eq": "mm-size",
+        "use": false,
+        "why": "It gives a window for the answer. You want the exact total."
+       }
+      ],
+      "strategy": [
+       "Pretend the ticket costs {{r}} dollars.",
+       "Give back the {{k}} you added too much."
+      ],
+      "numbers": [
+       {
+        "ask": "Use the round price. What is ${{a}} + {{r}}$?",
+        "answer": "{{over}}",
+        "line": "${{a}} + {{r}} = {{over}}$",
+        "hint": "The ones digit stays as it is.",
+        "why": "You have gone {{k}} too far, so the total is {{k}} less.",
+        "setup": "${{a}} + {{r}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l2-d2",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "a": [
+        115,
+        485
+       ],
+       "h": [
+        2,
+        5
+       ],
+       "k": [
+        1,
+        3
+       ]
+      },
+      "let": {
+       "r": "100 * h",
+       "b": "r - k",
+       "over": "a + r",
+       "sum": "a + b"
+      },
+      "where": [
+       "a % 10 > 3",
+       "a % 100 > 10"
+      ]
+     },
+     "prompt": "A hotel costs {{a}} dollars and a flight costs {{b}} dollars. What is the total?",
+     "answer": "{{sum}}",
+     "unit": "dollars",
+     "shortcut": "{{b}} is {{r}} minus {{k}}. Say {{over}}, then {{sum}}.",
+     "plan": {
+      "find": "The cost of the trip, in dollars.",
+      "known": [
+       "Hotel: {{a}} dollars",
+       "Flight: {{b}} dollars"
+      ],
+      "pick": [
+       {
+        "eq": "mm-round-up",
+        "use": true,
+        "why": "{{b}} is {{k}} short of {{r}}. Adding {{r}} changes one digit."
+       },
+       {
+        "eq": "mm-left",
+        "use": false,
+        "why": "From the left you would add {{r - 100}}, then 90, then {{10 - k}}. That is three steps with two carries."
+       },
+       {
+        "eq": "mm-swap",
+        "use": false,
+        "why": "Swapping changes nothing here. The nines in {{b}} are what matters."
+       }
+      ],
+      "strategy": [
+       "Add {{r}} in place of {{b}}.",
+       "Step back {{k}}."
+      ],
+      "numbers": [
+       {
+        "ask": "What is ${{a}} + {{r}}$?",
+        "answer": "{{over}}",
+        "line": "${{a}} + {{r}} = {{over}}$",
+        "hint": "Only the hundreds digit changes.",
+        "why": "You added {{k}} more than the flight costs, so {{k}} comes off.",
+        "setup": "${{a}} + {{r}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l2-i2",
+     "type": "intuition",
+     "title": "Slide the join",
+     "doing": "Two lengths, 48 and 37, lie end to end. Drag the join between them and read the two numbers. Look for a place where the sum becomes easy.",
+     "sim": {
+      "type": "number-line",
+      "params": {
+       "mode": "split",
+       "total": 85,
+       "end": 48,
+       "lo": 0,
+       "hi": 90
+      },
+      "controls": [
+       {
+        "type": "button",
+        "action": "reset",
+        "label": "Reset"
+       }
+      ]
+     },
+     "geometry": {
+      "see": "The far end never moves, so the total stays at 85 wherever the join is. What one length gains, the other gives up. At 50 and 35 there is nothing left to carry, and you can read the total straight off."
+     },
+     "toy": "Nine marbles in one hand and four in the other. Move one across and you hold ten and three. Nobody gave you a marble, and now you can see there are 13.",
+     "what": "Move 2 from the 37 over to the 48. The sum becomes $50 + 35$, which is 85.",
+     "measures": "The two numbers are lengths, and the join is where one stops and the other starts. The total is the whole length, and it does not care where the join is.",
+     "why": "Some sums are hard only because of where the join happens to fall. You are free to put it somewhere better. A lot of mental math works this way: change the question into an easier one that has the same answer.",
+     "everyday": "Two people pay 48 and 37 dollars toward a check. If one passes the other 2 dollars first, they pay 50 and 35. The restaurant still gets 85.",
+     "equation": "48 + 37 \\;=\\; (48 + 2) + (37 - 2) \\;=\\; 50 + 35",
+     "equationNote": "The same 2 goes in on one side and comes out on the other.",
+     "sanity": [
+      {
+       "kind": "limit",
+       "ask": "Slide the join all the way to the end. What sum do you get?",
+       "answer": "$85 + 0$. At the extreme one number has everything, and the total was never at risk."
+      },
+      {
+       "kind": "scaling",
+       "ask": "Double both lengths: $96 + 74$. Does the move still work?",
+       "answer": "Yes, with twice the move. Slide 4 across to get $100 + 70 = 170$, which is twice 85."
+      }
+     ]
+    },
+    {
+     "id": "mm01-l2-d3",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "a": [
+        27,
+        79
+       ],
+       "b": [
+        14,
+        58
+       ]
+      },
+      "let": {
+       "u": "10 - a % 10",
+       "ob": "b % 10",
+       "sum": "a + b"
+      },
+      "where": [
+       "u <= 3",
+       "ob > u",
+       "a > b"
+      ]
+     },
+     "prompt": "What is ${{a}} + {{b}}$?",
+     "answer": "{{sum}}",
+     "shortcut": "Move {{u}} across: ${{a + u}} + {{b - u}} = {{sum}}$.",
+     "plan": {
+      "find": "The sum of the two numbers.",
+      "known": [
+       "{{a}} is {{u}} short of {{a + u}}",
+       "{{b}} has {{u}} to spare"
+      ],
+      "pick": [
+       {
+        "eq": "mm-shift",
+        "use": true,
+        "why": "{{a}} needs {{u}} to become round, and {{b}} can give it without crossing a ten."
+       },
+       {
+        "eq": "mm-left",
+        "use": "alt",
+        "why": "It works too: {{a + b - ob}}, then {{sum}}, with a carry in the second step."
+       },
+       {
+        "eq": "mm-size",
+        "use": false,
+        "why": "A window is a check. The question wants the exact sum."
+       }
+      ],
+      "strategy": [
+       "Take {{u}} from {{b}} and give it to {{a}}.",
+       "Add the two new numbers. No carry is left."
+      ],
+      "numbers": [
+       {
+        "ask": "Give {{u}} of the {{b}} to {{a}}. What is left of {{b}}?",
+        "answer": "{{b - u}}",
+        "line": "${{b}} - {{u}} = {{b - u}}$, so the sum is now ${{a + u}} + {{b - u}}$",
+        "hint": "{{u}} less than {{b}}.",
+        "why": "The total has not changed, and one number is round.",
+        "setup": "${{b}} - {{u}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l2-p1",
+     "type": "puzzle",
+     "kind": "limiting-case",
+     "fresh": {
+      "numbers": {
+       "a": [
+        31,
+        88
+       ],
+       "w": [
+        2,
+        8
+       ],
+       "x": [
+        2,
+        4
+       ],
+       "y": [
+        5,
+        7
+       ],
+       "z": [
+        8,
+        9
+       ]
+      },
+      "where": [
+       "a % 10 > 0"
+      ]
+     },
+     "prompt": "You want to add one of these numbers to {{a}}. For which one does overshooting help least?",
+     "choices": [
+      "{{10 * w + 1}}",
+      "{{10 * x - 1}}",
+      "{{10 * y - 2}}",
+      "{{10 * z - 1}}"
+     ],
+     "answer": 0,
+     "explanation": "{{10 * w + 1}} is one past a round number. Overshooting would add {{10 * w + 10}} and step back 9. Going straight, {{a + 10 * w}} and one more, is shorter. Overshoot when a number sits just below a round one.",
+     "equations": [
+      "mm-round-up",
+      "mm-left"
+     ]
+    },
+    {
+     "id": "mm01-l2-d4",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "n": [
+        2,
+        5
+       ],
+       "t": [
+        2,
+        8
+       ]
+      },
+      "let": {
+       "r": "10 * t",
+       "p": "r - 1",
+       "sum": "n * p"
+      }
+     },
+     "prompt": "You buy {{n}} tickets at {{p}} dollars each. What do you pay?",
+     "answer": "{{sum}}",
+     "unit": "dollars",
+     "shortcut": "{{n}} tickets at {{r}} is {{n * r}}. Each one was a dollar too much, so take off {{n}}: {{sum}}.",
+     "plan": {
+      "find": "The price of {{n}} tickets, in dollars.",
+      "known": [
+       "{{n}} tickets",
+       "{{p}} dollars each, one below {{r}}"
+      ],
+      "pick": [
+       {
+        "eq": "mm-round-up",
+        "use": true,
+        "why": "Round each ticket up by 1. You then owe back 1 for every ticket."
+       },
+       {
+        "eq": "mm-shift",
+        "use": false,
+        "why": "Moving a dollar between tickets keeps the total, and it leaves you with numbers that are no easier."
+       },
+       {
+        "eq": "mm-swap",
+        "use": false,
+        "why": "Every number is the same, so there is nothing to swap."
+       }
+      ],
+      "strategy": [
+       "Price the tickets at {{r}} dollars each.",
+       "Step back 1 dollar for each ticket."
+      ],
+      "numbers": [
+       {
+        "ask": "At {{r}} dollars each, what do {{n}} tickets cost?",
+        "answer": "{{n * r}}",
+        "line": "${{n}} \\times {{r}} = {{n * r}}$",
+        "hint": "{{n}} times {{t}}, then a zero.",
+        "why": "You rounded up {{n}} times, so {{n}} dollars come off.",
+        "setup": "${{n}} \\times {{r}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l2-p2",
+     "type": "puzzle",
+     "kind": "scaling",
+     "fresh": {
+      "numbers": {
+       "a": [
+        23,
+        68
+       ],
+       "t": [
+        2,
+        5
+       ]
+      },
+      "where": [
+       "a % 10 > 0"
+      ]
+     },
+     "prompt": "To add {{10 * t - 1}} to {{a}}, you add {{10 * t}} and step back 1. To add {{100 * t - 10}} to {{10 * a}}, you add {{100 * t}} and step back how far?",
+     "choices": [
+      "10",
+      "1",
+      "100",
+      "{{t}}"
+     ],
+     "answer": 0,
+     "explanation": "Every length in the picture is ten times as long, so the step back is too. $100$ would undo far too much, and $1$ would leave you 9 too high.",
+     "equations": [
+      "mm-round-up"
+     ]
+    },
+    {
+     "id": "mm01-l2-p3",
+     "type": "puzzle",
+     "kind": "target",
+     "prompt": "The lengths 67 and 28 lie end to end. Slide the join until one of the two numbers is round, so there is nothing left to carry.",
+     "hint": "Which number is closer to a round one?",
+     "sim": {
+      "type": "number-line",
+      "params": {
+       "mode": "split",
+       "total": 95,
+       "end": 67,
+       "lo": 0,
+       "hi": 100
+      },
+      "controls": [
+       {
+        "type": "button",
+        "action": "reset",
+        "label": "Reset"
+       }
+      ]
+     },
+     "goal": {
+      "key": "easy",
+      "target": 1,
+      "answerText": "70 + 25 or 65 + 30, both 95"
+     },
+     "explanation": "The nearest places are $65 + 30$ and $70 + 25$. Either way you read off 95 without a carry.",
+     "equations": [
+      "mm-shift"
+     ]
+    }
+   ],
+   "deepDive": {
+    "sections": [
+     {
+      "title": "Two moves that look alike",
+      "body": [
+       "Overshooting changes one number and repairs the answer afterward. Moving a little across changes both numbers and leaves the answer alone. They cost about the same effort, so pick the one that leaves you with less to remember.",
+       "With 198 the overshoot wins, because the step back is one small digit at the very end. With 48 + 37 the move across is neat, because 37 has 2 to spare and the ones never cross a ten."
+      ]
+     },
+     {
+      "title": "When not to bother",
+      "body": [
+       "The step back is as long as the number's distance to the next ten. For a number ending in 9 that is 1. For one ending in 5 it is 5, and by then going straight in, tens and then ones, is just as quick.",
+       "A rule of thumb: overshoot for 7, 8 and 9, go straight for 1 to 6."
+      ]
+     }
+    ],
+    "reading": [
+     {
+      "source": "Secrets of Mental Math, Arthur Benjamin and Michael Shermer",
+      "where": "Chapter 1, A Little Give and Take: Mental Addition and Subtraction",
+      "why": "Three-digit sums where rounding up and stepping back saves the most work.",
+      "url": "https://www.perlego.com/book/3708292/think-like-a-maths-genius-the-art-of-calculating-in-your-head-pdf"
+     },
+     {
+      "source": "Adding It Up: Helping Children Learn Mathematics, National Research Council",
+      "where": "Chapter 6, Developing Proficiency with Whole Numbers, the part called Mental Arithmetic",
+      "why": "How people who calculate well adapt the numbers first, such as using 200 in place of 198.",
+      "url": "https://www.nationalacademies.org/read/9822/chapter/8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mm01-l3",
+   "title": "Subtraction is a distance",
+   "summary": "Count up, slide both numbers, or take away from the left",
+   "minutes": 9,
+   "hook": {
+    "image": "The sign over a theater door says it opened in 1987, and someone asks how old the place is. On paper you would stack two years and start borrowing. Most people count instead: thirteen years to 2000, then the rest.",
+    "wonder": "Subtraction has a reputation for being harder than addition, and most of that comes from learning it as taking away. Nothing gets taken away from the age of a building. Ask how far apart two years are, and you are adding again.",
+    "relational": "A difference belongs to neither number. The numbers 83 and 47 are 36 apart, and so are 86 and 50, and so are 136 and 100. Only the distance between them counts, so you may move both of them to wherever is convenient."
+   },
+   "steps": [
+    {
+     "id": "mm01-l3-i1",
+     "type": "intuition",
+     "title": "How far from here to there",
+     "doing": "Two beads sit at 47 and 83. The hops count up from one to the other and stop at the next round number on the way. Drag either bead and watch the hops change.",
+     "sim": {
+      "type": "number-line",
+      "params": {
+       "mode": "gap",
+       "a": 47,
+       "b": 83,
+       "lo": 30,
+       "hi": 100
+      },
+      "controls": [
+       {
+        "type": "button",
+        "action": "reset",
+        "label": "Reset"
+       }
+      ]
+     },
+     "geometry": {
+      "see": "The distance is a short hop up to a round number and a long hop after it. Here the hops are 3 and 33, so the distance is 36. Nothing was borrowed on the way."
+     },
+     "toy": "It is the 8th and your trip is on the 13th. Two days to the 10th, three more to the 13th: five days.",
+     "what": "Read $83 - 47$ as the way from 47 up to 83. Go $+3$ to reach 50, then $+33$ to reach 83. Together that is 36.",
+     "measures": "Both numbers are places on the line. The minus sign asks for the distance between them.",
+     "why": "Counting up turns a subtraction into two small additions, and the round number in the middle keeps both of them easy. It works best when the two numbers are close together or sit on either side of a big round number.",
+     "everyday": "You are on page 47 of an 83 page report. Three pages to 50 and 33 after that: 36 to go. A cashier who counts your change into your hand is doing the same thing.",
+     "equation": "47 \\xrightarrow{+3} 50 \\xrightarrow{+33} 83",
+     "equationNote": "Read it from left to right, like a walk with one stop. The two hops make 36, so $83 - 47 = 36$.",
+     "names": [
+      {
+       "term": "difference",
+       "plain": "the distance between two numbers"
+      }
+     ],
+     "sanity": [
+      {
+       "kind": "limit",
+       "ask": "What if both beads sit on the same number?",
+       "answer": "The distance is 0. A number minus itself has nowhere to go."
+      },
+      {
+       "kind": "scaling",
+       "ask": "Double both numbers: $166 - 94$. What happens to the distance?",
+       "answer": "It doubles too, from 36 to 72. Stretching the whole line stretches the gap with it."
+      }
+     ]
+    },
+    {
+     "id": "mm01-l3-d1",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "y": [
+        62,
+        97
+       ],
+       "z": [
+        11,
+        35
+       ]
+      },
+      "let": {
+       "up": "100 - y",
+       "ans": "up + z"
+      },
+      "where": [
+       "y % 10 > 0"
+      ]
+     },
+     "prompt": "A theater opened in 19{{y}}. How many years is that from 20{{z}}?",
+     "answer": "{{ans}}",
+     "unit": "years",
+     "shortcut": "{{up}} years to 2000, then {{z}} more: {{ans}}.",
+     "plan": {
+      "find": "The number of years between the two dates.",
+      "known": [
+       "It opened in 19{{y}}",
+       "The later year is 20{{z}}"
+      ],
+      "pick": [
+       {
+        "eq": "mm-gap",
+        "use": true,
+        "why": "The year 2000 lies between them, and it is as round as numbers get."
+       },
+       {
+        "eq": "mm-slide",
+        "use": "alt",
+        "why": "It works too. Move both years up by {{up}}, to 20{{z + up}} minus 2000."
+       },
+       {
+        "eq": "mm-take-left",
+        "use": false,
+        "why": "Taking digits from 20{{z}} means borrowing across a zero."
+       }
+      ],
+      "strategy": [
+       "Count from 19{{y}} up to 2000.",
+       "Add the years after 2000."
+      ],
+      "numbers": [
+       {
+        "ask": "How many years from 19{{y}} to 2000?",
+        "answer": "{{up}}",
+        "unit": "years",
+        "line": "$2000 - 19{{y}} = {{up}}$",
+        "hint": "How far is {{y}} from 100?",
+        "why": "The rest is easy to see: {{z}} years after 2000.",
+        "setup": "$100 - {{y}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l3-d2",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "m": [
+        36,
+        57
+       ],
+       "n": [
+        11,
+        34
+       ]
+      },
+      "let": {
+       "up": "60 - m",
+       "ans": "up + n"
+      },
+      "where": [
+       "m % 10 > 0"
+      ]
+     },
+     "prompt": "A train leaves at 9:{{m}} and arrives at 10:{{n}}. How many minutes is the ride?",
+     "answer": "{{ans}}",
+     "unit": "minutes",
+     "shortcut": "{{up}} minutes to 10:00, then {{n}} more: {{ans}} minutes.",
+     "plan": {
+      "find": "The length of the ride, in minutes.",
+      "known": [
+       "Leaves at 9:{{m}}",
+       "Arrives at 10:{{n}}"
+      ],
+      "pick": [
+       {
+        "eq": "mm-gap",
+        "use": true,
+        "why": "On a clock the round number is the hour. Go to 10:00, then past it."
+       },
+       {
+        "eq": "mm-take-left",
+        "use": false,
+        "why": "Digits on a clock turn over at 60 and not at 100, so taking them away one by one goes wrong."
+       },
+       {
+        "eq": "mm-round-up",
+        "use": false,
+        "why": "That is a way to add. Here you want the distance between two times."
+       }
+      ],
+      "strategy": [
+       "Count the minutes from 9:{{m}} to 10:00.",
+       "Add the {{n}} minutes after the hour."
+      ],
+      "numbers": [
+       {
+        "ask": "How many minutes from 9:{{m}} to 10:00?",
+        "answer": "{{up}}",
+        "unit": "minutes",
+        "line": "$60 - {{m}} = {{up}}$",
+        "hint": "An hour has 60 minutes.",
+        "why": "The other part of the ride is on the clock already: {{n}} minutes past the hour.",
+        "setup": "$60 - {{m}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l3-i2",
+     "type": "intuition",
+     "title": "Slide both, keep the distance",
+     "doing": "Now the two beads are tied together. Drag them along the line. Watch both numbers change while the distance holds, and stop where the subtraction looks easiest.",
+     "sim": {
+      "type": "number-line",
+      "params": {
+       "mode": "gap",
+       "a": 47,
+       "b": 83,
+       "lo": 0,
+       "hi": 100,
+       "lock": true
+      },
+      "controls": [
+       {
+        "type": "button",
+        "action": "reset",
+        "label": "Reset"
+       }
+      ]
+     },
+     "geometry": {
+      "see": "Both numbers move and the distance does not. With the lower bead on 50 the upper one stands on 86, and you can read 36 straight off. The same distance shows up at 60 and 96, or at 0 and 36."
+     },
+     "toy": "Two people stand 5 steps apart. Both walk 2 steps forward. They are still 5 steps apart.",
+     "what": "Add the same small amount to both numbers until the one you take away is round: $83 - 47$ becomes $86 - 50$, which is 36.",
+     "measures": "You are measuring one distance from two different starting places, like moving a ruler along the table.",
+     "why": "Borrowing happens when a digit is too small to take from. Slide until the number you take away ends in zero, and there is nothing to borrow. When no digit is too small in the first place, as in $87 - 34$, skip all this and take away from the left: 57, then 53.",
+     "everyday": "A jacket was 83 dollars and is now 47. Think 86 and 50, and you have saved 36 dollars.",
+     "equation": "83 - 47 \\;=\\; (83 + 3) - (47 + 3) \\;=\\; 86 - 50 \\;=\\; 36",
+     "equationNote": "When you add, one number gains what the other gives up. When you subtract, both move the same way.",
+     "names": [
+      {
+       "term": "borrowing",
+       "plain": "breaking a ten into ten ones, needed only when a digit is too small to take from"
+      }
+     ],
+     "sanity": [
+      {
+       "kind": "limit",
+       "ask": "Slide until the lower bead reaches 0. Where is the upper one?",
+       "answer": "At 36. That is what the answer means: the same distance, measured from zero."
+      },
+      {
+       "kind": "scaling",
+       "ask": "You need to slide by 3 for $83 - 47$. How far for $830 - 470$?",
+       "answer": "By 30: $860 - 500 = 360$. Ten times the numbers, ten times the slide, ten times the answer."
+      }
+     ]
+    },
+    {
+     "id": "mm01-l3-d3",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "a": [
+        61,
+        97
+       ],
+       "b": [
+        17,
+        59
+       ]
+      },
+      "let": {
+       "u": "10 - b % 10",
+       "oa": "a % 10",
+       "ans": "a - b"
+      },
+      "where": [
+       "u <= 3",
+       "oa > 0",
+       "oa < 10 - u",
+       "ans > 14"
+      ]
+     },
+     "prompt": "A room has {{a}} seats and {{b}} are taken. How many are free?",
+     "answer": "{{ans}}",
+     "unit": "seats",
+     "shortcut": "Slide both up by {{u}}: ${{a + u}} - {{b + u}} = {{ans}}$.",
+     "plan": {
+      "find": "The number of free seats.",
+      "known": [
+       "{{a}} seats in all",
+       "{{b}} are taken, {{u}} short of {{b + u}}"
+      ],
+      "pick": [
+       {
+        "eq": "mm-slide",
+        "use": true,
+        "why": "{{b}} is only {{u}} below a round number. Slide both and the borrow is gone."
+       },
+       {
+        "eq": "mm-gap",
+        "use": "alt",
+        "why": "It works too: {{u}} up to {{b + u}}, then {{a - b - u}} more."
+       },
+       {
+        "eq": "mm-take-left",
+        "use": false,
+        "why": "The ones digit {{oa}} is smaller than {{10 - u}}, so you would have to borrow."
+       }
+      ],
+      "strategy": [
+       "Add {{u}} to both numbers.",
+       "Take the round number away."
+      ],
+      "numbers": [
+       {
+        "ask": "Slide up by {{u}} so that {{b}} becomes {{b + u}}. What does {{a}} become?",
+        "answer": "{{a + u}}",
+        "line": "${{a}} - {{b}}$ has the same answer as ${{a + u}} - {{b + u}}$",
+        "hint": "Both numbers move the same way.",
+        "why": "Picture {{u}} extra seats with {{u}} more people in them. The number of free seats is the same.",
+        "setup": "${{a}} + {{u}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l3-d4",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "a": [
+        46,
+        99
+       ],
+       "b": [
+        12,
+        65
+       ]
+      },
+      "let": {
+       "oa": "a % 10",
+       "ob": "b % 10",
+       "tb": "b - ob",
+       "mid": "a - tb",
+       "ans": "a - b"
+      },
+      "where": [
+       "ob > 0",
+       "ob < 7",
+       "oa > ob",
+       "ans > 20"
+      ]
+     },
+     "prompt": "What is ${{a}} - {{b}}$?",
+     "answer": "{{ans}}",
+     "shortcut": "No digit is too small, so go from the left: {{mid}}, then {{ans}}.",
+     "plan": {
+      "find": "The difference of the two numbers.",
+      "known": [
+       "Start with {{a}}",
+       "Take away {{b}}"
+      ],
+      "pick": [
+       {
+        "eq": "mm-take-left",
+        "use": true,
+        "why": "{{oa}} is bigger than {{ob}}, so nothing has to be borrowed. Take the tens, then the ones."
+       },
+       {
+        "eq": "mm-slide",
+        "use": false,
+        "why": "Sliding cures a borrow. There is no borrow here."
+       },
+       {
+        "eq": "mm-round-up",
+        "use": false,
+        "why": "That is a way to add a number just below a round one."
+       }
+      ],
+      "strategy": [
+       "Check the ones first: is {{oa}} enough to take {{ob}} from?",
+       "It is, so take away {{tb}}, then {{ob}}."
+      ],
+      "numbers": [
+       {
+        "ask": "Tens first. What is ${{a}} - {{tb}}$?",
+        "answer": "{{mid}}",
+        "line": "${{a}} - {{tb}} = {{mid}}$",
+        "hint": "Only the tens digit changes.",
+        "why": "The ones are left, and {{oa}} is enough to take {{ob}} from.",
+        "setup": "${{a}} - {{tb}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l3-p1",
+     "type": "puzzle",
+     "kind": "limiting-case",
+     "fresh": {
+      "numbers": {
+       "h": [
+        3,
+        9
+       ],
+       "c": [
+        1,
+        4
+       ],
+       "d": [
+        2,
+        6
+       ]
+      }
+     },
+     "prompt": "What is the quickest way to ${{100 * h + d}} - {{100 * h - c}}$?",
+     "choices": [
+      "Count up: {{c}} to {{100 * h}}, then {{d}} more",
+      "Take away {{100 * h - 100}}, then 90, then {{10 - c}}",
+      "Round both to {{100 * h}} and answer 0",
+      "Slide both down until the smaller one is 0"
+     ],
+     "answer": 0,
+     "explanation": "The two numbers almost touch, so the distance is tiny: ${{c}} + {{d}} = {{c + d}}$. The closer two numbers are, the better it is to count up.",
+     "equations": [
+      "mm-gap",
+      "mm-take-left"
+     ]
+    },
+    {
+     "id": "mm01-l3-p2",
+     "type": "puzzle",
+     "kind": "scaling",
+     "fresh": {
+      "numbers": {
+       "a": [
+        61,
+        97
+       ],
+       "b": [
+        17,
+        59
+       ]
+      },
+      "let": {
+       "d": "a - b"
+      },
+      "where": [
+       "d > 11",
+       "a % 10 > 0"
+      ]
+     },
+     "prompt": "The numbers {{a}} and {{b}} are {{d}} apart. Make both of them ten times bigger. How far apart are they now?",
+     "choices": [
+      "{{10 * d}}",
+      "{{d}}",
+      "{{d + 10}}",
+      "{{100 * d}}"
+     ],
+     "answer": 0,
+     "explanation": "Stretching the line by ten stretches the gap by ten: ${{10 * a}} - {{10 * b}} = {{10 * d}}$. Adding 10 to both is a slide, and only a slide leaves the distance at {{d}}.",
+     "equations": [
+      "mm-slide"
+     ]
+    },
+    {
+     "id": "mm01-l3-p3",
+     "type": "puzzle",
+     "kind": "target",
+     "prompt": "The beads show 92 − 58 and are tied together. Slide them until the number you take away is round.",
+     "hint": "You take away the lower number.",
+     "sim": {
+      "type": "number-line",
+      "params": {
+       "mode": "gap",
+       "a": 58,
+       "b": 92,
+       "lo": 30,
+       "hi": 110,
+       "lock": true
+      },
+      "controls": [
+       {
+        "type": "button",
+        "action": "reset",
+        "label": "Reset"
+       }
+      ]
+     },
+     "goal": {
+      "key": "easy",
+      "target": 1,
+      "answerText": "94 − 60 = 34"
+     },
+     "explanation": "Two steps to the right gives $94 - 60$, and the answer is 34. Any round number would do, and 60 is the closest.",
+     "equations": [
+      "mm-slide"
+     ]
+    }
+   ],
+   "deepDive": {
+    "sections": [
+     {
+      "title": "Which of the three fits",
+      "body": [
+       "Look at the ones digits first. If the top one is big enough, take away from the left and you are done in two steps.",
+       "If it is too small, look at the number you take away. When it ends in 7, 8 or 9, slide both up a little. When the two numbers are close together, or a round hundred lies between them, count up. With practice this choice takes no longer than reading the numbers."
+      ]
+     },
+     {
+      "title": "The same rule, in a mirror",
+      "body": [
+       "In a sum you may pass 2 from one number to the other. In a difference you must give 2 to both. Mixing these up is the most common slip with this method.",
+       "The number line shows why. A sum is one length made of two pieces, and moving the join leaves the length alone. A difference is the space between two places, so both places have to move together."
+      ]
+     }
+    ],
+    "reading": [
+     {
+      "source": "Knowing and Teaching Elementary Mathematics, Liping Ma",
+      "where": "Chapter 1, Subtraction With Regrouping: Approaches To Teaching A Topic",
+      "why": "Teachers explain what borrowing means, and show several ways to break the numbers apart instead of one."
+     },
+     {
+      "source": "Prealgebra 2e, OpenStax",
+      "where": "Section 1.3, Subtract Whole Numbers",
+      "why": "The written method and how subtraction and addition undo each other, free to read online.",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/1-3-subtract-whole-numbers"
+     },
+     {
+      "source": "How Do I Make Change for a Dollar?, United States Mint",
+      "where": "The lesson plan on counting up",
+      "why": "The cashier's version of this lesson, built for a classroom and just as useful at a counter.",
+      "url": "https://kids.usmint.gov/?p=20810"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mm01-l4",
+   "title": "Change from 100 and 1,000",
+   "summary": "Each digit from 9, the last one from 10",
+   "minutes": 8,
+   "hook": {
+    "image": "In 1642 a teenager in France, Blaise Pascal, began building an adding machine to help his father with long tax sums. Its wheels turned one way only, so it could add and never subtract. He got differences out of it anyway.",
+    "wonder": "His way around it was to trade every digit for what it lacks to nine: a 3 for a 6, a 2 for a 7. With that trade a machine that can only add will subtract. The same trade gives you the change from 100 or 1,000, digit by digit, with nothing to borrow.",
+    "relational": "Change depends on what you hand over. A 37 dollar meal leaves 13 from a fifty and 63 from a hundred. The price stayed the same, and the distance is measured from another place."
+   },
+   "steps": [
+    {
+     "id": "mm01-l4-i1",
+     "type": "intuition",
+     "title": "What the digits add up to",
+     "doing": "Drag the bead to set a price, up to 100. Compare the digits of the price with the digits of the change below. What do the two ones digits add up to? What about the two tens digits? Then try a price that ends in zero.",
+     "sim": {
+      "type": "number-line",
+      "params": {
+       "mode": "change",
+       "total": 100,
+       "price": 37
+      },
+      "controls": [
+       {
+        "type": "button",
+        "action": "down",
+        "label": "− 1"
+       },
+       {
+        "type": "button",
+        "action": "up",
+        "label": "+ 1"
+       },
+       {
+        "type": "button",
+        "action": "reset",
+        "label": "Reset"
+       }
+      ]
+     },
+     "geometry": {
+      "see": "The ones digits make ten and the tens digits make nine. The ones fill up to a full ten, and that is the ten the tens digits seem to be missing. When the price ends in zero there is nothing to fill, so the tens digits make ten themselves."
+     },
+     "toy": "From 10 the partner of 7 is 3, because together they fill the ten. Every method in this lesson is built from pairs like that one.",
+     "what": "Take the tens digit from 9 and the ones digit from 10. For 37 that is $9 - 3 = 6$ and $10 - 7 = 3$, so $100 - 37 = 63$.",
+     "measures": "The change is the distance from the price up to 100. Each digit of the change says how much is still missing in that place.",
+     "why": "A hundred can be cut into nine tens and ten ones. Cut it that way first, and each digit of the price has enough above it to be taken away. Nothing is borrowed, so you can say the answer from left to right.",
+     "everyday": "You hand over 100 dollars for a 37 dollar meal. Sixty, three: 63 dollars back. You know it before the cashier types it in.",
+     "equation": "\\begin{array}{rcc} & 9 & 10 \\\\ - & 3 & 7 \\\\ \\hline & 6 & 3 \\end{array}",
+     "equationNote": "The top row is still one hundred: nine tens and ten ones.",
+     "names": [
+      {
+       "term": "complement",
+       "plain": "what a number still needs to reach 100 or 1,000"
+      }
+     ],
+     "sanity": [
+      {
+       "kind": "limit",
+       "ask": "The price is 99. What does the rule give?",
+       "answer": "$9 - 9 = 0$ and $10 - 9 = 1$, so 1 dollar. Almost everything spent, almost nothing back."
+      },
+      {
+       "kind": "scaling",
+       "ask": "Ten times as much: $1{,}000 - 370$. What changes?",
+       "answer": "The answer is ten times 63, so 630. The zero at the end stays a zero, and the rule works on the digits in front of it."
+      }
+     ]
+    },
+    {
+     "id": "mm01-l4-d1",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "p": [
+        12,
+        88
+       ]
+      },
+      "let": {
+       "t": "floor(p / 10)",
+       "o": "p % 10",
+       "ans": "100 - p"
+      },
+      "where": [
+       "o > 0"
+      ]
+     },
+     "prompt": "You pay for a {{p}} dollar dinner with 100 dollars. How much change do you get?",
+     "answer": "{{ans}}",
+     "unit": "dollars",
+     "shortcut": "{{t}} from 9 is {{9 - t}}, {{o}} from 10 is {{10 - o}}: {{ans}}.",
+     "plan": {
+      "find": "The change, in dollars.",
+      "known": [
+       "You hand over 100 dollars",
+       "Dinner costs {{p}} dollars"
+      ],
+      "pick": [
+       {
+        "eq": "mm-nines",
+        "use": true,
+        "why": "Tens digit from 9, ones digit from 10. Two small steps, nothing to borrow."
+       },
+       {
+        "eq": "mm-gap",
+        "use": "alt",
+        "why": "Counting up works: {{10 - o}} to reach {{p + 10 - o}}, then {{100 - p - 10 + o}} to reach 100."
+       },
+       {
+        "eq": "mm-take-left",
+        "use": false,
+        "why": "100 has zeros where you need digits, so you would borrow twice."
+       }
+      ],
+      "strategy": [
+       "Take the tens digit, {{t}}, from 9.",
+       "Take the ones digit, {{o}}, from 10."
+      ],
+      "numbers": [
+       {
+        "ask": "Take the tens digit, {{t}}, from 9. What is left?",
+        "answer": "{{9 - t}}",
+        "line": "$9 - {{t}} = {{9 - t}}$, so the change is {{10 * (9 - t)}} something",
+        "hint": "What goes with {{t}} to make 9?",
+        "why": "The missing ten has been set aside for the ones digit.",
+        "setup": "$9 - {{t}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l4-i2",
+     "type": "intuition",
+     "title": "Three digits, same rule",
+     "doing": "The price can now go up to 1,000. Drag the bead somewhere, then use the buttons to change the price by 1. Watch which digits of the change move, and what happens as the price passes a number ending in zero.",
+     "sim": {
+      "type": "number-line",
+      "params": {
+       "mode": "change",
+       "total": 1000,
+       "price": 637
+      },
+      "controls": [
+       {
+        "type": "button",
+        "action": "down",
+        "label": "− 1"
+       },
+       {
+        "type": "button",
+        "action": "up",
+        "label": "+ 1"
+       },
+       {
+        "type": "button",
+        "action": "reset",
+        "label": "Reset"
+       }
+      ]
+     },
+     "geometry": {
+      "see": "Hundreds make nine, tens make nine, and the ones make ten. At a price like 640 the last digit is zero and stays zero, and the 4 before it becomes the one that makes ten. The rule always ends on the last digit that is not zero."
+     },
+     "what": "For 637, take 6 from 9, 3 from 9 and 7 from 10. That is 3, 6, 3, so $1{,}000 - 637 = 363$.",
+     "measures": "A thousand is cut into nine hundreds, nine tens and ten ones. Each digit of the price is taken from its own share.",
+     "why": "On paper, borrowing runs from the ones across two zeros and back again. Here all of the borrowing is done once, before you look at the price. After that each digit is a small question of its own.",
+     "everyday": "A budget of 1,000 dollars with 637 spent has 363 left. Cents work the same way. Pay a 63.47 dollar bill with 100 dollars, and 3, 6, 5, 3 gives you 36.53 back.",
+     "equation": "\\begin{array}{rccc} & 9 & 9 & 10 \\\\ - & 6 & 3 & 7 \\\\ \\hline & 3 & 6 & 3 \\end{array}",
+     "equationNote": "Nine hundreds, nine tens and ten ones are 900 + 90 + 10, which is 1,000.",
+     "sanity": [
+      {
+       "kind": "limit",
+       "ask": "What does the rule give for $1{,}000 - 999$?",
+       "answer": "0, 0, 1. The nines leave nothing and the last digit leaves 1, as it should when the numbers almost touch."
+      },
+      {
+       "kind": "scaling",
+       "ask": "From $100 - 37 = 63$, what is $10{,}000 - 3{,}700$?",
+       "answer": "6,300. Everything is a hundred times bigger, and the two zeros at the end stay put."
+      }
+     ]
+    },
+    {
+     "id": "mm01-l4-d2",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "p": [
+        112,
+        888
+       ]
+      },
+      "let": {
+       "h": "floor(p / 100)",
+       "o": "p % 10",
+       "t": "(p - 100 * h - o) / 10",
+       "ans": "1000 - p"
+      },
+      "where": [
+       "o > 0"
+      ]
+     },
+     "prompt": "A budget of 1,000 dollars has {{p}} dollars spent. How much is left?",
+     "answer": "{{ans}}",
+     "unit": "dollars",
+     "shortcut": "{{h}}, {{t}} and {{o}} turn into {{9 - h}}, {{9 - t}} and {{10 - o}}: {{ans}}.",
+     "plan": {
+      "find": "What is left of the budget, in dollars.",
+      "known": [
+       "The budget is 1,000 dollars",
+       "{{p}} dollars are spent"
+      ],
+      "pick": [
+       {
+        "eq": "mm-nines",
+        "use": true,
+        "why": "Three small steps, one for each digit, and nothing to borrow."
+       },
+       {
+        "eq": "mm-take-left",
+        "use": false,
+        "why": "Digit by digit from 1,000 you would borrow across two zeros."
+       },
+       {
+        "eq": "mm-round-up",
+        "use": false,
+        "why": "That is a way to add. Here you want what is missing up to 1,000."
+       }
+      ],
+      "strategy": [
+       "Take {{h}} from 9, then {{t}} from 9.",
+       "Take the last digit, {{o}}, from 10."
+      ],
+      "numbers": [
+       {
+        "ask": "The first digit: take {{h}} from 9.",
+        "answer": "{{9 - h}}",
+        "line": "$9 - {{h}} = {{9 - h}}$ hundreds",
+        "hint": "What goes with {{h}} to make 9?",
+        "why": "You can already say it: {{9 - h}} hundred.",
+        "setup": "$9 - {{h}}$"
+       },
+       {
+        "ask": "The middle digit: take {{t}} from 9.",
+        "answer": "{{9 - t}}",
+        "line": "$9 - {{t}} = {{9 - t}}$ tens",
+        "hint": "What goes with {{t}} to make 9?",
+        "why": "Only the last digit is left, and that one comes from 10.",
+        "setup": "$9 - {{t}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l4-d3",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "h": [
+        1,
+        8
+       ],
+       "t": [
+        1,
+        9
+       ]
+      },
+      "let": {
+       "p": "100 * h + 10 * t",
+       "ans": "1000 - p"
+      },
+      "where": [
+       "h != t"
+      ]
+     },
+     "prompt": "A tank holds 1,000 liters and {{p}} liters have been used. How much is left?",
+     "answer": "{{ans}}",
+     "unit": "liters",
+     "shortcut": "The last digit that is not zero is {{t}}, so it comes from 10: {{9 - h}}, {{10 - t}}, 0 gives {{ans}}.",
+     "plan": {
+      "find": "What is left in the tank, in liters.",
+      "known": [
+       "The tank holds 1,000 liters",
+       "{{p}} liters are used, a number that ends in zero"
+      ],
+      "pick": [
+       {
+        "eq": "mm-nines",
+        "use": true,
+        "why": "Take {{h}} from 9 and {{t}} from 10. The zero at the end stays a zero."
+       },
+       {
+        "eq": "mm-gap",
+        "use": "alt",
+        "why": "Counting up works: {{100 - 10 * t}} to {{100 * h + 100}}, then {{900 - 100 * h}} more."
+       },
+       {
+        "eq": "mm-shift",
+        "use": false,
+        "why": "That one belongs to sums. In a difference both numbers have to move the same way."
+       }
+      ],
+      "strategy": [
+       "Find the last digit that is not zero: {{t}}. That one comes from 10.",
+       "Take {{h}} from 9 and keep the zero."
+      ],
+      "numbers": [
+       {
+        "ask": "The last digit that is not zero is {{t}}. Take it from 10.",
+        "answer": "{{10 - t}}",
+        "line": "$10 - {{t}} = {{10 - t}}$ tens",
+        "hint": "What goes with {{t}} to make 10?",
+        "why": "The hundreds digit comes from 9, and the zero stays.",
+        "setup": "$10 - {{t}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l4-p1",
+     "type": "puzzle",
+     "kind": "concept",
+     "fresh": {
+      "numbers": {
+       "h": [
+        1,
+        8
+       ],
+       "t": [
+        1,
+        9
+       ]
+      },
+      "where": [
+       "h != t"
+      ]
+     },
+     "prompt": "A flight costs {{100 * h + 10 * t}} dollars and you pay with 1,000. Which digit do you take from 10?",
+     "choices": [
+      "The {{t}}",
+      "The 0 at the end",
+      "The {{h}}",
+      "None of them, all come from 9"
+     ],
+     "answer": 0,
+     "explanation": "The {{t}} is the last digit that is not zero, so it gets the ten. The change is {{1000 - 100 * h - 10 * t}}. Taking the 0 from 10 would leave you with a ten in the ones place, and that is the slip to watch for.",
+     "equations": [
+      "mm-nines"
+     ]
+    },
+    {
+     "id": "mm01-l4-p2",
+     "type": "puzzle",
+     "kind": "limiting-case",
+     "fresh": {
+      "numbers": {
+       "p": [
+        901,
+        989
+       ]
+      }
+     },
+     "prompt": "The price creeps up from {{p}} toward 999, and you pay with 1,000. What do the three digits of the change head for?",
+     "choices": [
+      "0, 0, 1",
+      "0, 0, 0",
+      "9, 9, 9",
+      "1, 0, 0"
+     ],
+     "answer": 0,
+     "explanation": "At 999 the first two nines leave 0 and 0, and the last 9 taken from 10 leaves 1. One dollar back, never zero, because 999 is still one short.",
+     "equations": [
+      "mm-nines"
+     ]
+    },
+    {
+     "id": "mm01-l4-p3",
+     "type": "puzzle",
+     "kind": "scaling",
+     "fresh": {
+      "numbers": {
+       "p": [
+        12,
+        88
+       ]
+      },
+      "let": {
+       "c": "100 - p"
+      },
+      "where": [
+       "p % 10 > 0"
+      ]
+     },
+     "prompt": "You know that $100 - {{p}} = {{c}}$. What is $1{,}000 - {{10 * p}}$?",
+     "choices": [
+      "{{10 * c}}",
+      "{{c}}",
+      "{{900 + c}}",
+      "{{100 * c}}"
+     ],
+     "answer": 0,
+     "explanation": "Both numbers are ten times bigger, so the distance is too: {{10 * c}}. The answer {{900 + c}} belongs to $1{,}000 - {{p}}$, where only one of them grew.",
+     "equations": [
+      "mm-nines",
+      "mm-gap"
+     ]
+    },
+    {
+     "id": "mm01-l4-d4",
+     "type": "drill",
+     "fresh": {
+      "numbers": {
+       "d": [
+        12,
+        88
+       ],
+       "c": [
+        11,
+        98
+       ]
+      },
+      "let": {
+       "d2": "d % 10",
+       "d1": "(d - d2) / 10",
+       "c2": "c % 10",
+       "c1": "(c - c2) / 10",
+       "ans": "round(10000 - 100 * d - c) / 100"
+      },
+      "where": [
+       "c2 > 0"
+      ]
+     },
+     "prompt": "A bill comes to {{d}}.{{c}} dollars and you pay with 100 dollars. What is your change?",
+     "answer": "{{ans}}",
+     "unit": "dollars",
+     "shortcut": "The digits {{d1}}, {{d2}}, {{c1}} come from 9 and {{c2}} comes from 10: {{ans:2}}.",
+     "plan": {
+      "find": "The change, in dollars and cents.",
+      "known": [
+       "You pay 100 dollars",
+       "The bill is {{d}}.{{c}} dollars"
+      ],
+      "pick": [
+       {
+        "eq": "mm-nines",
+        "use": true,
+        "why": "Cents are only two more digits. All of them come from 9 except the last."
+       },
+       {
+        "eq": "mm-take-left",
+        "use": false,
+        "why": "Every place in 100.00 is a zero, so each digit would need a borrow."
+       },
+       {
+        "eq": "mm-slide",
+        "use": false,
+        "why": "It would help with a price just below a round number. Here you would still have the cents to deal with."
+       }
+      ],
+      "strategy": [
+       "Dollars first: {{d1}} from 9, {{d2}} from 9.",
+       "Then the cents: {{c1}} from 9, {{c2}} from 10."
+      ],
+      "numbers": [
+       {
+        "ask": "Dollars first, both digits from 9. How many whole dollars come back?",
+        "answer": "{{99 - d}}",
+        "line": "$99 - {{d}} = {{99 - d}}$ dollars",
+        "hint": "Take {{d1}} from 9 and {{d2}} from 9.",
+        "why": "The last whole dollar is set aside for the cents.",
+        "setup": "$99 - {{d}}$"
+       }
+      ]
+     }
+    },
+    {
+     "id": "mm01-l4-p4",
+     "type": "puzzle",
+     "kind": "target",
+     "prompt": "You paid with 100 dollars and got 28 back. Drag the bead to the price.",
+     "hint": "The price and the change are partners, so the same rule leads back.",
+     "sim": {
+      "type": "number-line",
+      "params": {
+       "mode": "change",
+       "total": 100,
+       "price": 50,
+       "quiet": true
+      },
+      "controls": [
+       {
+        "type": "button",
+        "action": "reset",
+        "label": "Reset"
+       }
+      ]
+     },
+     "goal": {
+      "key": "change",
+      "target": 28,
+      "answerText": "72 dollars"
+     },
+     "explanation": "The trade works both ways. Take 2 from 9 and 8 from 10, and the change turns back into the price: 72.",
+     "equations": [
+      "mm-nines"
+     ]
+    }
+   ],
+   "deepDive": {
+    "sections": [
+     {
+      "title": "The machine that could only add",
+      "body": [
+       "Pascal's machine had a row of number wheels, one for each place, and it carried from one wheel to the next by itself. The gears could turn in one direction only. To subtract, the operator worked with the nines' complement: each digit swapped for what it lacks to nine.",
+       "Try it on 83 minus 47. Swap the digits of 83 to get 16. Add 47 to get 63. Swap back, and you have 36. Adding is the only thing the machine did."
+      ]
+     },
+     {
+      "title": "Why nine, nine, ten",
+      "body": [
+       "A thousand is ten hundreds. Break one hundred into ten tens and you have nine hundreds and ten tens. Break one of those tens into ten ones, and you have nine hundreds, nine tens and ten ones.",
+       "That is the borrowing you would do on paper, finished before you start. It is the same for every price, so you never have to do it again."
+      ]
+     }
+    ],
+    "reading": [
+     {
+      "source": "Secrets of Mental Math, Arthur Benjamin and Michael Shermer",
+      "where": "Chapter 1, A Little Give and Take: Mental Addition and Subtraction",
+      "why": "Using complements for three-digit and four-digit subtraction, one step beyond this lesson.",
+      "url": "https://www.perlego.com/book/3708292/think-like-a-maths-genius-the-art-of-calculating-in-your-head-pdf"
+     },
+     {
+      "source": "Pascaline, Wikipedia",
+      "where": "The part on the 9's complement",
+      "why": "Pictures of the machine and how it subtracted by adding.",
+      "url": "https://en.wikipedia.org/wiki/Pascaline"
+     }
+    ]
+   }
+  }
+ ],
+ "exam": {
+  "passMark": 0.8,
+  "minutes": 10,
+  "questions": [
+   {
+    "id": "mm01-x1",
+    "type": "drill",
+    "fresh": {
+     "numbers": {
+      "a": [
+       34,
+       88
+      ],
+      "b": [
+       13,
+       56
+      ]
+     },
+     "let": {
+      "oa": "a % 10",
+      "ob": "b % 10",
+      "tb": "b - ob",
+      "sum": "a + b"
+     },
+     "where": [
+      "oa > 0",
+      "oa < 7",
+      "ob > 1",
+      "ob < 7",
+      "oa + ob > 9",
+      "a > b"
+     ]
+    },
+    "prompt": "Two boxes weigh {{a}} and {{b}} pounds. What do they weigh together?",
+    "answer": "{{sum}}",
+    "unit": "pounds",
+    "shortcut": "Say {{a + tb}}, then {{sum}}.",
+    "plan": {
+     "find": "The total weight, in pounds.",
+     "known": [
+      "One box: {{a}} pounds",
+      "The other: {{b}} pounds"
+     ],
+     "pick": [
+      {
+       "eq": "mm-left",
+       "use": true,
+       "why": "Tens first, then the ones, with one number to hold."
+      },
+      {
+       "eq": "mm-take-left",
+       "use": false,
+       "why": "That one takes away. Here you want a total."
+      },
+      {
+       "eq": "mm-nines",
+       "use": false,
+       "why": "That one is for the change from 100 or 1,000."
+      }
+     ],
+     "strategy": [
+      "Add {{tb}} to {{a}}.",
+      "Add {{ob}}."
+     ]
+    }
+   },
+   {
+    "id": "mm01-x2",
+    "type": "drill",
+    "fresh": {
+     "numbers": {
+      "a": [
+       34,
+       88
+      ],
+      "h": [
+       1,
+       3
+      ],
+      "k": [
+       1,
+       2
+      ]
+     },
+     "let": {
+      "r": "100 * h",
+      "b": "r - k",
+      "sum": "a + b"
+     },
+     "where": [
+      "a % 10 > 2"
+     ]
+    },
+    "prompt": "Shoes cost {{a}} dollars and a coat costs {{b}} dollars. What is the total?",
+    "answer": "{{sum}}",
+    "unit": "dollars",
+    "shortcut": "{{b}} is {{r}} minus {{k}}. Say {{a + r}}, then {{sum}}.",
+    "plan": {
+     "find": "The total, in dollars.",
+     "known": [
+      "Shoes: {{a}} dollars",
+      "Coat: {{b}} dollars"
+     ],
+     "pick": [
+      {
+       "eq": "mm-round-up",
+       "use": true,
+       "why": "{{b}} is only {{k}} below {{r}}."
+      },
+      {
+       "eq": "mm-left",
+       "use": "alt",
+       "why": "It works, with more to carry along the way."
+      },
+      {
+       "eq": "mm-slide",
+       "use": false,
+       "why": "Sliding both numbers belongs to differences. In a sum it would change the answer."
+      }
+     ],
+     "strategy": [
+      "Add {{r}} in place of {{b}}.",
+      "Step back {{k}}."
+     ]
+    }
+   },
+   {
+    "id": "mm01-x3",
+    "type": "drill",
+    "fresh": {
+     "numbers": {
+      "y": [
+       61,
+       97
+      ],
+      "z": [
+       12,
+       38
+      ]
+     },
+     "let": {
+      "ans": "100 - y + z"
+     },
+     "where": [
+      "y % 10 > 0"
+     ]
+    },
+    "prompt": "A bridge opened in 19{{y}}. How many years is that from 20{{z}}?",
+    "answer": "{{ans}}",
+    "unit": "years",
+    "shortcut": "{{100 - y}} years to 2000, then {{z}}: {{ans}}.",
+    "plan": {
+     "find": "The number of years between the two dates.",
+     "known": [
+      "Opened in 19{{y}}",
+      "The later year is 20{{z}}"
+     ],
+     "pick": [
+      {
+       "eq": "mm-gap",
+       "use": true,
+       "why": "2000 sits between the two years, so count up to it and past it."
+      },
+      {
+       "eq": "mm-take-left",
+       "use": false,
+       "why": "You would have to borrow across a zero."
+      },
+      {
+       "eq": "mm-round-up",
+       "use": false,
+       "why": "That one adds. Here you want a distance."
+      }
+     ],
+     "strategy": [
+      "Count from 19{{y}} to 2000.",
+      "Add {{z}}."
+     ]
+    }
+   },
+   {
+    "id": "mm01-x4",
+    "type": "drill",
+    "fresh": {
+     "numbers": {
+      "a": [
+       52,
+       97
+      ],
+      "b": [
+       17,
+       69
+      ]
+     },
+     "let": {
+      "u": "10 - b % 10",
+      "ans": "a - b"
+     },
+     "where": [
+      "u <= 3",
+      "a % 10 > 0",
+      "a % 10 < 10 - u",
+      "ans > 12"
+     ]
+    },
+    "prompt": "A class has {{a}} students and {{b}} have handed in their work. How many have not?",
+    "answer": "{{ans}}",
+    "unit": "students",
+    "shortcut": "Slide both up by {{u}}: ${{a + u}} - {{b + u}} = {{ans}}$.",
+    "plan": {
+     "find": "The number of students still to hand in.",
+     "known": [
+      "{{a}} students",
+      "{{b}} have handed in"
+     ],
+     "pick": [
+      {
+       "eq": "mm-slide",
+       "use": true,
+       "why": "{{b}} is {{u}} below a round number, and the ones would need a borrow otherwise."
+      },
+      {
+       "eq": "mm-gap",
+       "use": "alt",
+       "why": "Counting up from {{b}} works as well."
+      },
+      {
+       "eq": "mm-shift",
+       "use": false,
+       "why": "Passing a little across keeps a sum the same. A difference would change."
+      }
+     ],
+     "strategy": [
+      "Add {{u}} to both numbers.",
+      "Subtract the round number."
+     ]
+    }
+   },
+   {
+    "id": "mm01-x5",
+    "type": "drill",
+    "fresh": {
+     "numbers": {
+      "p": [
+       123,
+       888
+      ]
+     },
+     "let": {
+      "ans": "1000 - p"
+     },
+     "where": [
+      "p % 10 > 0",
+      "p % 100 > 10"
+     ]
+    },
+    "prompt": "You have 1,000 dollars and spend {{p}}. How much is left?",
+    "answer": "{{ans}}",
+    "unit": "dollars",
+    "shortcut": "From 9, from 9, from 10: {{ans}}.",
+    "plan": {
+     "find": "What is left, in dollars.",
+     "known": [
+      "You start with 1,000 dollars",
+      "You spend {{p}} dollars"
+     ],
+     "pick": [
+      {
+       "eq": "mm-nines",
+       "use": true,
+       "why": "One small step per digit, with nothing to borrow."
+      },
+      {
+       "eq": "mm-take-left",
+       "use": false,
+       "why": "You would borrow across two zeros."
+      },
+      {
+       "eq": "mm-swap",
+       "use": false,
+       "why": "Order can be swapped in a sum. In a difference it cannot."
+      }
+     ],
+     "strategy": [
+      "Take the first two digits from 9.",
+      "Take the last digit from 10."
+     ]
+    }
+   },
+   {
+    "id": "mm01-x6",
+    "type": "drill",
+    "fresh": {
+     "numbers": {
+      "s": [
+       12,
+       26
+      ],
+      "b": [
+       54,
+       87
+      ]
+     },
+     "let": {
+      "os": "s % 10",
+      "ts": "s - os",
+      "sum": "s + b"
+     },
+     "where": [
+      "os > 1",
+      "os + b % 10 > 10"
+     ]
+    },
+    "prompt": "You walk {{s}} minutes to the station and ride {{b}} minutes. How long is the trip?",
+    "answer": "{{sum}}",
+    "unit": "minutes",
+    "shortcut": "Stand on {{b}}: {{b + ts}}, then {{sum}}.",
+    "plan": {
+     "find": "The whole trip, in minutes.",
+     "known": [
+      "Walk: {{s}} minutes",
+      "Ride: {{b}} minutes"
+     ],
+     "pick": [
+      {
+       "eq": "mm-swap",
+       "use": true,
+       "why": "Start from the bigger number, {{b}}, and the walk is short."
+      },
+      {
+       "eq": "mm-left",
+       "use": true,
+       "why": "Then add the tens of {{s}} before its ones."
+      },
+      {
+       "eq": "mm-slide",
+       "use": false,
+       "why": "Sliding both numbers keeps a difference, not a sum."
+      }
+     ],
+     "strategy": [
+      "Start at {{b}}.",
+      "Add {{ts}}, then {{os}}."
+     ]
+    }
+   },
+   {
+    "id": "mm01-x7",
+    "type": "drill",
+    "fresh": {
+     "numbers": {
+      "a": [
+       24,
+       56
+      ],
+      "t": [
+       2,
+       4
+      ]
+     },
+     "let": {
+      "r": "10 * t",
+      "b": "r - 1",
+      "sum": "a + b",
+      "ans": "100 - sum"
+     },
+     "where": [
+      "sum % 10 > 0",
+      "sum < 95",
+      "a % 10 > 1"
+     ]
+    },
+    "prompt": "You have 100 dollars. You buy a {{a}} dollar shirt and a {{b}} dollar hat. How much is left?",
+    "answer": "{{ans}}",
+    "unit": "dollars",
+    "shortcut": "Spent: {{a + r}} minus 1 is {{sum}}. From 100 that leaves {{ans}}.",
+    "plan": {
+     "find": "What is left of the 100 dollars.",
+     "known": [
+      "You start with 100 dollars",
+      "Shirt: {{a}} dollars",
+      "Hat: {{b}} dollars, one below a round number"
+     ],
+     "pick": [
+      {
+       "eq": "mm-round-up",
+       "use": true,
+       "why": "{{b}} is one below {{r}}, so the two prices add up quickly."
+      },
+      {
+       "eq": "mm-nines",
+       "use": true,
+       "why": "Then the change from 100: tens digit from 9, ones digit from 10."
+      },
+      {
+       "eq": "mm-size",
+       "use": false,
+       "why": "It gives a window for what you spent. You want the exact amount left."
+      }
+     ],
+     "strategy": [
+      "Add the two prices to get what you spent.",
+      "Take that from 100, digit by digit."
+     ]
+    }
+   },
+   {
+    "id": "mm01-x8",
+    "type": "puzzle",
+    "kind": "limiting-case",
+    "fresh": {
+     "numbers": {
+      "t": {
+       "from": 40,
+       "to": 160,
+       "step": 10
+      },
+      "over": [
+       21,
+       29
+      ]
+     }
+    },
+    "prompt": "Someone adds two two-digit numbers whose tens add up to {{t}} and says {{t + over}}. What do you know without working it out?",
+    "choices": [
+     "It is too big",
+     "It is too small",
+     "It could be right",
+     "It is right only if both end in 9"
+    ],
+    "answer": 0,
+    "explanation": "Two ones digits add 18 at most, so no total can pass {{t + 18}}.",
+    "equations": [
+     "mm-size"
+    ]
+   },
+   {
+    "id": "mm01-x9",
+    "type": "puzzle",
+    "kind": "scaling",
+    "fresh": {
+     "numbers": {
+      "a": [
+       52,
+       97
+      ],
+      "b": [
+       14,
+       48
+      ]
+     },
+     "let": {
+      "d": "a - b"
+     },
+     "where": [
+      "d > 11",
+      "a % 10 > 0",
+      "b % 10 > 0"
+     ]
+    },
+    "prompt": "You know that ${{a}} - {{b}} = {{d}}$. What is ${{10 * a}} - {{10 * b}}$?",
+    "choices": [
+     "{{10 * d}}",
+     "{{d}}",
+     "{{d + 10}}",
+     "{{d + 90}}"
+    ],
+    "answer": 0,
+    "explanation": "Ten times the numbers means ten times the distance: {{10 * d}}. The distance stays at {{d}} only when both numbers move by the same amount.",
+    "equations": [
+     "mm-gap",
+     "mm-slide"
+    ]
+   },
+   {
+    "id": "mm01-x10",
+    "type": "puzzle",
+    "kind": "concept",
+    "fresh": {
+     "numbers": {
+      "a": [
+       62,
+       97
+      ],
+      "b": [
+       17,
+       49
+      ]
+     },
+     "let": {
+      "u": "10 - b % 10"
+     },
+     "where": [
+      "u <= 3",
+      "a % 10 > 0"
+     ]
+    },
+    "prompt": "Which of these has the same answer as ${{a}} - {{b}}$?",
+    "choices": [
+     "${{a + u}} - {{b + u}}$",
+     "${{a - u}} - {{b + u}}$",
+     "${{a + u}} - {{b - u}}$",
+     "${{b}} - {{a}}$"
+    ],
+    "answer": 0,
+    "explanation": "Only the first one moves both numbers the same way, so only there is the distance unchanged. It is also the easy one: {{a + u - b - u}}.",
+    "equations": [
+     "mm-slide"
+    ]
+   }
+  ]
+ }
+}

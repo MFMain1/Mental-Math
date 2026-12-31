@@ -6,14 +6,13 @@
 import * as D from './shapes.jsx'
 
 export const DIAGRAMS = {
-  slope: D.Slope,
-  ramp: D.Ramp,
-  area: D.Area,
-  trapezoid: D.Trapezoid,
-  pythagoras: D.Pythagoras,
-  components: D.Components,
-  'tip-to-tail': D.TipToTail,
-  projectile: D.Projectile,
-  range: D.Range,
-  apex: D.Apex,
+  'tens-then-ones': D.TensThenOnes,
+  'swap-order': D.SwapOrder,
+  'size-from-tens': D.SizeFromTens,
+  overshoot: D.Overshoot,
+  'move-across': D.MoveAcross,
+  'count-up': D.CountUp,
+  'slide-both': D.SlideBoth,
+  'take-from-left': D.TakeFromLeft,
+  'nines-then-ten': D.NinesThenTen,
 }
