@@ -1,41 +1,41 @@
 /*
- * Look for Mental Math: cool charcoal with a coral accent, like abacus beads on a slate (Physics is
- * cyan on navy, AI is neon green on near-black, Philosophy is red ink on brown).
+ * Look for Mental Math: purple on deep plum. Physics is cyan on navy, AI is neon green on
+ * near-black and Philosophy is red ink on brown, so purple is the widest gap left on the wheel.
  *
  * Accent color: buttons, progress bars, the active tab and highlights. Not amber, because the
  * engine marks a missed answer in amber. Keep the first entry of theme.phaseColors in
  * src/subject/config.js equal to accent-400.
  */
 @theme static {
-  --color-accent-100: #ffe5e3;
-  --color-accent-200: #ffcbc8;
-  --color-accent-300: #ffa29e;
-  --color-accent-400: #fa7470;
-  --color-accent-500: #e4544f;
+  --color-accent-100: #f3e8ff;
+  --color-accent-200: #e9d5ff;
+  --color-accent-300: #d6b0ff;
+  --color-accent-400: #c084fc;
+  --color-accent-500: #a35cf0;
 }
 
 /*
- * Background "ink" shades in cool charcoal, with the engine's slate text turned neutral. Plain CSS
+ * Background "ink" shades in plum, with the engine's slate text tinted to match. Plain CSS
  * outside any layer, so it wins over the engine's defaults in src/index.css without changing them.
  * Keep theme.background in src/subject/config.js equal to ink-900.
  */
 :root {
-  --color-ink-950: #0d0f12;
-  --color-ink-900: #15181d;
-  --color-ink-850: #1a1e24;
-  --color-ink-800: #22272f;
-  --color-ink-700: #303742;
-  --color-ink-600: #45505e;
+  --color-ink-950: #120b20;
+  --color-ink-900: #1c1230;
+  --color-ink-850: #231739;
+  --color-ink-800: #2b1d45;
+  --color-ink-700: #3c2a5e;
+  --color-ink-600: #55407d;
 
-  --color-slate-100: #f3f5f7;
-  --color-slate-200: #e4e8ed;
-  --color-slate-300: #cdd3db;
-  --color-slate-400: #a3acb9;
-  --color-slate-500: #7f8997;
-  --color-slate-600: #5d6673;
-  --color-slate-700: #414a56;
+  --color-slate-100: #f5f2fa;
+  --color-slate-200: #e9e3f3;
+  --color-slate-300: #d5cbe5;
+  --color-slate-400: #b3a6c9;
+  --color-slate-500: #9385ad;
+  --color-slate-600: #6f6188;
+  --color-slate-700: #4e4066;
 }
 
 html body {
-  color: #e4e8ed;
+  color: #e9e3f3;
 }

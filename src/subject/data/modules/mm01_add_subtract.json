@@ -95,7 +95,7 @@
      "id": "mm01-l1-i1",
      "type": "intuition",
      "title": "Long hops, then a short one",
-     "doing": "Drag the coral bead to the right until the top line reads 48 + 36. The long hops are tens and the short one is the ones. Then turn on Ones first, and compare the first number you would say out loud.",
+     "doing": "Drag the purple bead to the right until the top line reads 48 + 36. The long hops are tens and the short one is the ones. Then turn on Ones first, and compare the first number you would say out loud.",
      "sim": {
       "type": "number-line",
       "params": {
@@ -650,7 +650,7 @@
      "id": "mm01-l2-i1",
      "type": "intuition",
      "title": "Go past it, then step back",
-     "doing": "Drag the bead until the top line reads 48 + 39. The coral hops go past the target to a round number of tens, and the mint step comes back. Then add 38, 37 and 34, and watch the step back grow.",
+     "doing": "Drag the bead until the top line reads 48 + 39. The purple hops go past the target to a round number of tens, and the teal step comes back. Then add 38, 37 and 34, and watch the step back grow.",
      "sim": {
       "type": "number-line",
       "params": {
@@ -673,7 +673,7 @@
      },
      "toy": "You owe 9 and hand over a 10. You get 1 back. You never had to count out nine.",
      "what": "Add the round number just above, then give back the extra: $48 + 40 = 88$, then $88 - 1 = 87$.",
-     "measures": "The coral length is what you added, 40. The mint step is the extra, 1. The bead stands at the true total.",
+     "measures": "The purple length is what you added, 40. The teal step is the extra, 1. The bead stands at the true total.",
      "why": "Adding a round number changes only the tens digit, so it is the easiest kind of sum. The step back is one small digit you can see at a glance. Two easy moves take the place of one hard one.",
      "everyday": "Dinner is 48 dollars and a ticket is 39. Say 88, then 87. A 145 dollar hotel and a 198 dollar flight go the same way: 345, then 343.",
      "equation": "48 + 39 \\;=\\; 48 + 40 - 1 \\;=\\; 87",

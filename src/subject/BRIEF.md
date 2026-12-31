@@ -10,9 +10,9 @@ Run numbers in your head when you need them: everyday arithmetic, percentages an
 
 ## Look
 
-Cool charcoal with a coral accent, like the beads of an abacus. The Home Screen icon is an abacus with coral beads. Physics is cyan on navy, AI is neon green on near-black and Philosophy is ink on paper, so none can be confused with it. The accent is never amber or gold, because the engine marks a missed answer in amber.
+Purple on deep plum, changed 31Dec2026 because the first scheme (coral on charcoal) looked too much like Philosophy. The Home Screen icon is an abacus with white beads on bright purple. Physics is cyan on navy, AI is neon green on near-black and Philosophy is red ink on brown with a parchment icon. Purple sits furthest from all three, so keep the accent there. The accent is never amber or gold, because the engine marks a missed answer in amber.
 
-Place value keeps one color in every picture: ones are mint (`lime` in the drawing helpers), tens are coral (`pink`), hundreds are violet (`violet`). Always label them too, so nothing depends on color alone.
+Place value keeps one color in every picture: ones are teal (`lime` in the drawing helpers), tens are purple (`pink`), hundreds are yellow (`violet`). The helper names come from the engine and do not match the colors. Always label them too, so nothing depends on color alone.
 
 ## Teaching voices
 

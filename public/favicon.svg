@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" overflow="visible">
-  <!-- Charcoal runs past the edges, so every icon shape is filled to its corners. -->
-  <rect x="-128" y="-128" width="768" height="768" fill="#15181d"/>
+  <!-- The purple runs past the edges, so every icon shape is filled to its corners. -->
+  <rect x="-128" y="-128" width="768" height="768" fill="#7a35d6"/>
   <!-- Rods of an abacus. -->
-  <g stroke="#5b6673" stroke-width="14" stroke-linecap="round">
+  <g stroke="#9a62e4" stroke-width="14" stroke-linecap="round">
     <path d="M144 66 V426"/>
     <path d="M256 66 V426"/>
     <path d="M368 66 V426"/>
   </g>
   <!-- A bead pushed to the beam counts: five above it, one each below it. This one reads 7, 2, 6. -->
-  <g fill="#fa7470">
+  <g fill="#ffffff">
     <rect x="94" y="118" width="100" height="44" rx="22"/>
     <rect x="94" y="186" width="100" height="44" rx="22"/>
     <rect x="94" y="234" width="100" height="44" rx="22"/>
@@ -17,7 +17,7 @@
     <rect x="318" y="118" width="100" height="44" rx="22"/>
     <rect x="318" y="186" width="100" height="44" rx="22"/>
   </g>
-  <g fill="#713a3c">
+  <g fill="#a673ea">
     <rect x="94" y="378" width="100" height="44" rx="22"/>
     <rect x="94" y="330" width="100" height="44" rx="22"/>
     <rect x="206" y="70" width="100" height="44" rx="22"/>
@@ -27,5 +27,5 @@
     <rect x="318" y="330" width="100" height="44" rx="22"/>
     <rect x="318" y="282" width="100" height="44" rx="22"/>
   </g>
-  <rect x="72" y="166" width="368" height="16" rx="8" fill="#e4e8ed"/>
+  <rect x="72" y="166" width="368" height="16" rx="8" fill="#f5d76e"/>
 </svg>
