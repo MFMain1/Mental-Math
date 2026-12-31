@@ -40,7 +40,7 @@ Place value keeps one color in every picture: ones are mint (`lime` in the drawi
 
 ## Curriculum status
 
-5 phases, 14 modules, 48 lessons, agreed 31Dec2026. None are written yet. Module 1 is next.
+5 phases, 14 modules, 48 lessons, agreed 31Dec2026. None are written yet. All 14 show on the Path tab, with planned lesson titles in `src/subject/data/curriculum.json`. Module 1 is next. It also replaces the template's sample simulations and diagrams, which are still in the folder but not used.
 
 1. Numbers you can see: 1 Add and subtract from the left, 2 Multiply by cutting rectangles, 3 Divide by finding the missing side.
 2. Bigger numbers: 4 Two digits times two digits, 5 Long sums without paper.

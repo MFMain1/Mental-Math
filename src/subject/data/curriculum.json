@@ -1,50 +1,252 @@
 {
- "title": "Sample curriculum",
+ "title": "Mental Math curriculum (agreed 31Dec2026)",
  "phases": [
   {
    "id": "phase1",
    "number": 1,
-   "title": "Sample phase: how the app works",
-   "focus": "One worked module that shows every card, question type and exam"
+   "title": "Numbers you can see",
+   "focus": "Add, subtract, multiply and divide by moving along a line and cutting rectangles"
   },
   {
    "id": "phase2",
    "number": 2,
-   "title": "Your first real phase",
-   "focus": "Planned modules sit here as locked slots until their lessons are written"
+   "title": "Bigger numbers",
+   "focus": "Two-digit products and long sums, without losing track halfway"
+  },
+  {
+   "id": "phase3",
+   "number": 3,
+   "title": "Fractions, percentages and rates",
+   "focus": "One amount with three names, and what happens when it changes"
+  },
+  {
+   "id": "phase4",
+   "number": 4,
+   "title": "Estimating",
+   "focus": "Get close on purpose, and know which way you are off"
+  },
+  {
+   "id": "phase5",
+   "number": 5,
+   "title": "Growth, roots and chance",
+   "focus": "Doubling, roots, averages and odds, sized in your head"
   }
  ],
  "modules": [
   {
-   "id": "module01",
+   "id": "mm01",
    "number": 1,
    "phase": "phase1",
-   "title": "Sample module: Slopes, Vectors and Projectiles",
-   "concepts": "Velocity as a slope, distance as an area, vectors as arrows with components, projectiles",
-   "mathRefresher": "Derivatives as slopes, integrals as accumulated area, dimensional analysis",
-   "simulation": "Drag a position graph, vector tips and a launch angle and watch the numbers update",
-   "plannedLessons": 3,
+   "title": "Add and subtract from the left",
+   "concepts": "Do 48 + 36 and 1,000 − 640 in one pass",
+   "mathRefresher": "Nothing. Start here",
+   "simulation": "Hop along a number line, big hops first",
+   "plannedLessons": 4,
    "plannedTitles": [
-    "Slopes and areas: velocity from position",
-    "Vectors: arrows with components",
-    "Projectiles and dimensional scaling"
+    "Big parts first",
+    "Borrow to make a round number",
+    "Subtraction is a distance",
+    "Change from 100 and 1,000"
    ]
   },
   {
-   "id": "module02",
+   "id": "mm02",
    "number": 2,
-   "phase": "phase2",
-   "title": "Your first module",
-   "concepts": "Replace this slot with the first module of your subject's syllabus",
-   "mathRefresher": "The refresher this module needs, if any",
-   "simulation": "The touch simulation that shows the idea before any symbols",
-   "plannedLessons": 5,
+   "phase": "phase1",
+   "title": "Multiply by cutting rectangles",
+   "concepts": "Do 7 × 19 and 16 × 25 without writing",
+   "mathRefresher": "Adding from the left (Module 1)",
+   "simulation": "Cut a rectangle into pieces you already know",
+   "plannedLessons": 4,
    "plannedTitles": [
-    "First lesson title",
-    "Second lesson title",
-    "Third lesson title",
-    "Fourth lesson title",
-    "Fifth lesson title"
+    "A product is a rectangle",
+    "Halve one side, double the other",
+    "Times 5, 25 and 50",
+    "Just under a round number"
+   ]
+  },
+  {
+   "id": "mm03",
+   "number": 3,
+   "phase": "phase1",
+   "title": "Divide by finding the missing side",
+   "concepts": "Do 340 ÷ 5 and know the answer is sound",
+   "mathRefresher": "Rectangles (Module 2)",
+   "simulation": "Stretch one side of a rectangle until the area fits",
+   "plannedLessons": 3,
+   "plannedTitles": [
+    "Division is the missing side",
+    "Divide by 5, 25 and 50",
+    "Three quick checks: last digit, rough size, casting out nines"
+   ]
+  },
+  {
+   "id": "mm04",
+   "number": 4,
+   "phase": "phase2",
+   "title": "Two digits times two digits",
+   "concepts": "Do 35 × 14 and 48 × 48 in your head",
+   "mathRefresher": "Rectangles (Module 2)",
+   "simulation": "Cut one big rectangle into two easy ones",
+   "plannedLessons": 4,
+   "plannedTitles": [
+    "Four rectangles become two",
+    "Break a number into factors",
+    "Squares near a round number",
+    "Why 19 × 21 is one less than 400"
+   ]
+  },
+  {
+   "id": "mm05",
+   "number": 5,
+   "phase": "phase2",
+   "title": "Long sums without paper",
+   "concepts": "Total a column of six numbers as you read it",
+   "mathRefresher": "Adding from the left (Module 1)",
+   "simulation": "Keep a running total on a number line",
+   "plannedLessons": 3,
+   "plannedTitles": [
+    "Running totals",
+    "Pair and group a column",
+    "Holding one number while you work on another"
+   ]
+  },
+  {
+   "id": "mm06",
+   "number": 6,
+   "phase": "phase3",
+   "title": "One number, three names",
+   "concepts": "Move between 3/8, 0.375 and 37.5%",
+   "mathRefresher": "Division (Module 3)",
+   "simulation": "Slide along one bar marked in fractions, decimals and percentages",
+   "plannedLessons": 3,
+   "plannedTitles": [
+    "Fractions, decimals and percentages on one line",
+    "Which fraction is bigger",
+    "Adding fractions by picture"
+   ]
+  },
+  {
+   "id": "mm07",
+   "number": 7,
+   "phase": "phase3",
+   "title": "Percentages",
+   "concepts": "Find 15% of 80, or the price before a 20% cut",
+   "mathRefresher": "Fractions and percentages (Module 6)",
+   "simulation": "Fill a percent bar from 10% and 1% pieces",
+   "plannedLessons": 4,
+   "plannedTitles": [
+    "Build any percentage from 10% and 1%",
+    "Why 8% of 25 is 25% of 8",
+    "Up 20%, then down 20%",
+    "Working back to the original"
+   ]
+  },
+  {
+   "id": "mm08",
+   "number": 8,
+   "phase": "phase3",
+   "title": "Ratios and rates",
+   "concepts": "Compare unit prices and work out a dilution",
+   "mathRefresher": "Fractions and percentages (Module 6)",
+   "simulation": "Stretch two bars together and keep their ratio",
+   "plannedLessons": 3,
+   "plannedTitles": [
+    "Scaling a ratio",
+    "Unit prices and unit conversions",
+    "Mixtures and dilutions"
+   ]
+  },
+  {
+   "id": "mm09",
+   "number": 9,
+   "phase": "phase4",
+   "title": "Rounding on purpose",
+   "concepts": "Say which way your estimate is off",
+   "mathRefresher": "Rectangles (Module 2)",
+   "simulation": "Round the sides of a rectangle and see the area you gained or lost",
+   "plannedLessons": 3,
+   "plannedTitles": [
+    "One figure is often enough",
+    "Round one up and one down",
+    "Too low, too high: box the answer in"
+   ]
+  },
+  {
+   "id": "mm10",
+   "number": 10,
+   "phase": "phase4",
+   "title": "Powers of ten",
+   "concepts": "Divide billions by millions without losing a zero",
+   "mathRefresher": "Division (Module 3)",
+   "simulation": "Slide along a ruler where each mark is ten times the last",
+   "plannedLessons": 3,
+   "plannedTitles": [
+    "Counting zeros",
+    "Big totals per person",
+    "Orders of magnitude"
+   ]
+  },
+  {
+   "id": "mm11",
+   "number": 11,
+   "phase": "phase4",
+   "title": "Fermi estimates",
+   "concepts": "Size a budget, a staffing need or a market from scratch",
+   "mathRefresher": "Rounding and powers of ten (Modules 9 and 10)",
+   "simulation": "Place a guess that is too small and one that is too big, then find the middle",
+   "plannedLessons": 4,
+   "plannedTitles": [
+    "Break the question into factors",
+    "The middle of too small and too big",
+    "Rate times time",
+    "How wrong could it be"
+   ]
+  },
+  {
+   "id": "mm12",
+   "number": 12,
+   "phase": "phase5",
+   "title": "Doubling and halving",
+   "concepts": "Say how long money at 6% takes to double (about 12 years)",
+   "mathRefresher": "Percentages (Module 7)",
+   "simulation": "Count doublings along a ruler of powers",
+   "plannedLessons": 3,
+   "plannedTitles": [
+    "The rule of 72 and where it comes from",
+    "Ten doublings is about 1,000",
+    "Half-lives"
+   ]
+  },
+  {
+   "id": "mm13",
+   "number": 13,
+   "phase": "phase5",
+   "title": "Roots and logarithms",
+   "concepts": "Estimate the square root of 50 (about 7.07)",
+   "mathRefresher": "Squares (Module 4) and powers of ten (Module 10)",
+   "simulation": "Grow a square until its area is the number you want",
+   "plannedLessons": 3,
+   "plannedTitles": [
+    "A root from the nearest square",
+    "Logarithms count tens",
+    "What you can build from the logarithm of 2"
+   ]
+  },
+  {
+   "id": "mm14",
+   "number": 14,
+   "phase": "phase5",
+   "title": "Averages and odds",
+   "concepts": "Judge what a positive test result means",
+   "mathRefresher": "Percentages (Module 7)",
+   "simulation": "Move weights on a balance until it sits level",
+   "plannedLessons": 4,
+   "plannedTitles": [
+    "The average as a balance point",
+    "Weighted averages",
+    "Expected value",
+    "False positives by counting people"
    ]
   }
  ]
